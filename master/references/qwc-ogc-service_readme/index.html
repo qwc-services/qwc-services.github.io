@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
-    <title>Qwc ogc service readme - QWC - 2026.11.07</title>
+    <title>Qwc ogc service readme - QWC - 2026.12.06</title>
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css" />
@@ -33,7 +33,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href="../.." class="icon icon-home"> QWC - 2026.11.07
+          <a href="../.." class="icon icon-home"> QWC - 2026.12.06
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" title="Type search term here" />
@@ -124,7 +124,7 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../..">QWC - 2026.11.07</a>
+          <a href="../..">QWC - 2026.12.06</a>
         
       </nav>
       <div class="wy-nav-content">
@@ -560,6 +560,7 @@ You can customize the landing page by modifying these templates, resp. if using 
   ]
 }
 </code></pre>
+<p>JSON attributes can also specify <code>alias_template</code> and <code>value_template</code>, see below.</p>
 <p><strong>WMS, SQL and custom module info queries</strong></p>
 <p>By default, WMS <code>GetFeatureInfo</code> are forwarded to the internal QGIS Server. You can instead query another server, or query a DB via SQL,
 or implement a custom module which queries the feature from an arbitrary source.</p>
@@ -633,6 +634,37 @@ or implement a custom module which queries the feature from an arbitrary source.
     ]</code></li>
 <li>Attachments URLs (as written into the feature attributes by the <code>qwc-data-service</code> when uploading files) will be automatically resolved to absolute URLs relative to the <code>data_service_url</code>, as configured in the OGC service configuration (defaults to <code>/api/v1/data</code>).</li>
 </ul>
+<p><strong>Alias and value templates</strong></p>
+<p>You can specify per-attribute templates for its alias and value to customize their rendering, for example:</p>
+<pre><code class="language-json">&quot;attributes&quot;: [
+  {&quot;name&quot;: &quot;bool&quot;, &quot;alias_template&quot;: &quot;{{ attr_name | capitalize}}&quot;, &quot;value_template&quot;: &quot;{{ value }} m^2&quot;}
+  ...
+]
+</code></pre>
+<p>The following values are available in the templates:
+  * <code>attr_name</code>: The (technical) attribute name
+  * <code>value</code>: The original attribute value (only available in the <code>value_template</code>)
+  * <code>feature</code>: Feature with all (raw) attribute values from info result as properties, e.g. <code>feature.name</code>.
+  * <code>info_format</code>: The output info format</p>
+<p>You can suppress an attribute by setting the <code>value_template</code> to <code>null</code>. This is useful i.e. when joining attribute values, i.e.:</p>
+<pre><code class="language-json">&quot;attributes&quot;: [
+  {&quot;name&quot;: &quot;address&quot;, &quot;value_template&quot;: &quot;{{ feature.address }}, {{ feature.post_code }} {{ feature.city }}&quot;},
+  {&quot;name&quot;: &quot;post_code&quot;, &quot;value_template&quot;: null},
+  {&quot;name&quot;: &quot;city&quot;, &quot;value_template&quot;: null}
+  ...
+]
+</code></pre>
+<p>You can set the <code>alias_template</code> to <code>null</code> to suppress the attribute alias. QWC will then render the attribute value spanning the full table width, i.e. omitting the attribute name (if a custom <code>info_template</code> is used, the behaviour is up to that template).</p>
+<p>If the <code>value_template</code> or <code>alias_template</code> fail to render, the behaviour will be the same as if they had been set to <code>null</code>.
+This means that i.e. if a <code>value_template</code> fails to render because it tried to access feature attributes which don't exist 
+(or were filtered by permissions), the entire attribute will be suppressed.</p>
+<p>You can define virtual attributes (i.e. attributes which do not exist in the queried datasource) by adding an attribute resource with
+an arbitrary <code>name</code> (used for permitting the attribute), and a <code>value_template</code> (and also an <code>alias_template</code> if desired). I.e.</p>
+<pre><code class="language-json">&quot;attributes&quot;: [
+  {&quot;name&quot;: &quot;virtual&quot;, &quot;value_template&quot;: &quot;This is a virtual attribute&quot;},
+  ...
+]
+</code></pre>
 <h3 id="marker-params">Marker params<a class="headerlink" href="#marker-params" title="Permanent link">&para;</a></h3>
 <p>The OGC service supports specifying marker parameters to insert a SLD styled marker into GetMap requests via QGIS Server <code>HIGHLIGHT_SYMBOL</code> and <code>HIGHLIGHT_GEOM</code>. To use this feature, provide a SLD template and parameter definitions in the ogc service config, for example:</p>
 <pre><code>"marker_template": "&lt;StyledLayerDescriptor&gt;&lt;UserStyle&gt;&lt;se:Name&gt;Marker&lt;/se:Name&gt;&lt;se:FeatureTypeStyle&gt;&lt;se:Rule&gt;&lt;se:Name&gt;Single symbol&lt;/se:Name&gt;&lt;se:PointSymbolizer&gt;&lt;se:Graphic&gt;&lt;se:Mark&gt;&lt;se:WellKnownName&gt;circle&lt;/se:WellKnownName&gt;&lt;se:Fill&gt;&lt;se:SvgParameter name=\"fill\"&gt;$FILL$&lt;/se:SvgParameter&gt;&lt;/se:Fill&gt;&lt;se:Stroke&gt;&lt;se:SvgParameter name=\"stroke\"&gt;$STROKE$&lt;/se:SvgParameter&gt;&lt;se:SvgParameter name=\"stroke-width\"&gt;$STROKE_WIDTH$&lt;/se:SvgParameter&gt;&lt;/se:Stroke&gt;&lt;/se:Mark&gt;&lt;se:Size&gt;$SIZE$&lt;/se:Size&gt;&lt;/se:Graphic&gt;&lt;/se:PointSymbolizer&gt;&lt;/se:Rule&gt;&lt;/se:FeatureTypeStyle&gt;&lt;/UserStyle&gt;&lt;/StyledLayerDescriptor&gt;",

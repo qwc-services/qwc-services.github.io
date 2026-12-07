@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
-    <title>Qwc2 plugins - QWC - 2026.11.07</title>
+    <title>Qwc2 plugins - QWC - 2026.12.06</title>
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css" />
@@ -33,7 +33,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href="../.." class="icon icon-home"> QWC - 2026.11.07
+          <a href="../.." class="icon icon-home"> QWC - 2026.12.06
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" title="Type search term here" />
@@ -124,7 +124,7 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../..">QWC - 2026.11.07</a>
+          <a href="../..">QWC - 2026.12.06</a>
         
       </nav>
       <div class="wy-nav-content">
@@ -363,6 +363,17 @@ if (window.qwc2) {
 <ul>
 <li><code>name</code>: The identifier</li>
 </ul>
+<p><strong>addSearchProvider(name,provider)</strong></p>
+<p>Add a custom search provider</p>
+<ul>
+<li><code>name</code>: The provider name</li>
+<li><code>provider</code>: The search provider object, see <a href="https://docs.qwc.app/master/topics/Search/">docs.qwc.app</a></li>
+</ul>
+<p><strong>removeSearchProvider(name)</strong></p>
+<p>Remove a custom search provider</p>
+<ul>
+<li><code>name</code>: The provider name</li>
+</ul>
 <p><strong>addIdentifyAttributeCalculator(name,calcFunc,before)</strong></p>
 <p>Add custom attribute calculator
 (i.e. computed attributes which are added to GetFeatureInfo responses).</p>
@@ -401,6 +412,7 @@ if (window.qwc2) {
    id: &quot;&lt;id&gt;&quot;,
    title: &quot;&lt;title&gt;&quot;,
    allowClipboard: &lt;true|false&gt;,
+   isAvailable: (results) =&gt; &lt;true|false&gt;,
    export: (features, callback) =&gt; {
      callback({
        data: &lt;blob&gt;, type: &quot;&lt;mimeType&gt;&quot;, filename: &quot;&lt;filename&gt;&quot;
@@ -408,6 +420,8 @@ if (window.qwc2) {
    }
  }
 </code></pre>
+<p><code>isAvailable</code> is optional. It is called with the current identify results (<code>{layerId: [features]}</code>) and
+returns <code>false</code> to hide the exporter for these results. It can only narrow the formats allowed by <code>enableExport</code>.</p>
 <p><strong>removeIdentifyExporter(name)</strong></p>
 <p>Remove identify exporter</p>
 <ul>
@@ -479,7 +493,7 @@ if (window.qwc2) {
 </tr>
 <tr>
 <td>geometry</td>
-<td><code>{</code><br /><code>initialWidth: number,</code><br /><code>initialHeight: number,</code><br /><code>initialX: number,</code><br /><code>initialY: number,</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
+<td><code>{</code><br /><code>initialWidth: {number, string  },</code><br /><code>initialHeight: {number, string  },</code><br /><code>initialX: {number, string  },</code><br /><code>initialY: {number, string  },</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
 <td>Default window geometry with size, position and docking status. Positive position values (including '0') are related to top (InitialY) and left (InitialX), negative values (including '-0') to bottom (InitialY) and right (InitialX).<br />- <code>initialWidth</code>: undefined<br />- <code>initialHeight</code>: undefined<br />- <code>initialX</code>: undefined<br />- <code>initialY</code>: undefined<br />- <code>initiallyDocked</code>: undefined<br />- <code>side</code>: undefined</td>
 <td><code>{</code><br /><code>initialWidth: 800,</code><br /><code>initialHeight: 480,</code><br /><code>initialX: 0,</code><br /><code>initialY: 0,</code><br /><code>initiallyDocked: true,</code><br /><code>side: 'bottom'</code><br /><code>}</code></td>
 </tr>
@@ -613,6 +627,12 @@ if (window.qwc2) {
 <td><code>bool</code></td>
 <td>Whether to show the thumbnails of the group children when hovering a group item.</td>
 <td><code>undefined</code></td>
+</tr>
+<tr>
+<td>showOpacitySlider</td>
+<td><code>bool</code></td>
+<td>Whether to show a slider to control the background opacity.</td>
+<td><code>true</code></td>
 </tr>
 </tbody>
 </table>
@@ -788,7 +808,7 @@ if (window.qwc2) {
 </tr>
 <tr>
 <td>geometry</td>
-<td><code>{</code><br /><code>initialWidth: number,</code><br /><code>initialHeight: number,</code><br /><code>initialX: number,</code><br /><code>initialY: number,</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
+<td><code>{</code><br /><code>initialWidth: {number, string  },</code><br /><code>initialHeight: {number, string  },</code><br /><code>initialX: {number, string  },</code><br /><code>initialY: {number, string  },</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
 <td>Default window geometry with size, position and docking status. Positive position values (including '0') are related to top (InitialY) and left (InitialX), negative values (including '-0') to bottom (InitialY) and right (InitialX).<br />- <code>initialWidth</code>: undefined<br />- <code>initialHeight</code>: undefined<br />- <code>initialX</code>: undefined<br />- <code>initialY</code>: undefined<br />- <code>initiallyDocked</code>: undefined<br />- <code>side</code>: undefined</td>
 <td><code>{</code><br /><code>initialWidth: 480,</code><br /><code>initialHeight: 640,</code><br /><code>initialX: 0,</code><br /><code>initialY: 0,</code><br /><code>initiallyDocked: false,</code><br /><code>side: 'left'</code><br /><code>}</code></td>
 </tr>
@@ -904,7 +924,7 @@ If the dataset it editable, the feature attributes can be edited directly in the
 </tr>
 <tr>
 <td>geometry</td>
-<td><code>{</code><br /><code>initialWidth: number,</code><br /><code>initialHeight: number,</code><br /><code>initialX: number,</code><br /><code>initialY: number,</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
+<td><code>{</code><br /><code>initialWidth: {number, string  },</code><br /><code>initialHeight: {number, string  },</code><br /><code>initialX: {number, string  },</code><br /><code>initialY: {number, string  },</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
 <td>Default window geometry with size, position and docking status. Positive position values (including '0') are related to top (InitialY) and left (InitialX), negative values (including '-0') to bottom (InitialY) and right (InitialX).<br />- <code>initialWidth</code>: undefined<br />- <code>initialHeight</code>: undefined<br />- <code>initialX</code>: undefined<br />- <code>initialY</code>: undefined<br />- <code>initiallyDocked</code>: undefined<br />- <code>side</code>: undefined</td>
 <td><code>{</code><br /><code>initialWidth: 320,</code><br /><code>initialHeight: 480,</code><br /><code>initialX: 0,</code><br /><code>initialY: 0,</code><br /><code>initiallyDocked: false,</code><br /><code>side: 'left'</code><br /><code>}</code></td>
 </tr>
@@ -1008,7 +1028,7 @@ while still allowing to transiently identify features with the Identify plugin.<
 </tr>
 <tr>
 <td>geometry</td>
-<td><code>{</code><br /><code>initialWidth: number,</code><br /><code>initialHeight: number,</code><br /><code>initialX: number,</code><br /><code>initialY: number,</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>minimizeable: bool,</code><br /><code>}</code></td>
+<td><code>{</code><br /><code>initialWidth: {number, string  },</code><br /><code>initialHeight: {number, string  },</code><br /><code>initialX: {number, string  },</code><br /><code>initialY: {number, string  },</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>minimizeable: bool,</code><br /><code>}</code></td>
 <td>Default window geometry with size, position and docking status. Positive position values (including '0') are related to top (InitialY) and left (InitialX), negative values (including '-0') to bottom (InitialY) and right (InitialX).<br />- <code>initialWidth</code>: undefined<br />- <code>initialHeight</code>: undefined<br />- <code>initialX</code>: undefined<br />- <code>initialY</code>: undefined<br />- <code>initiallyDocked</code>: undefined<br />- <code>side</code>: undefined<br />- <code>minimizeable</code>: undefined</td>
 <td><code>{</code><br /><code>initialWidth: 240,</code><br /><code>initialHeight: 320,</code><br /><code>initialX: 0,</code><br /><code>initialY: 0,</code><br /><code>initiallyDocked: false,</code><br /><code>side: 'left',</code><br /><code>minimizeable: false</code><br /><code>}</code></td>
 </tr>
@@ -1346,7 +1366,7 @@ for customized queries and templates for the result presentation.</p>
 </tr>
 <tr>
 <td>geometry</td>
-<td><code>{</code><br /><code>initialWidth: number,</code><br /><code>initialHeight: number,</code><br /><code>initialX: number,</code><br /><code>initialY: number,</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>minimizeable: bool,</code><br /><code>}</code></td>
+<td><code>{</code><br /><code>initialWidth: {number, string  },</code><br /><code>initialHeight: {number, string  },</code><br /><code>initialX: {number, string  },</code><br /><code>initialY: {number, string  },</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>minimizeable: bool,</code><br /><code>}</code></td>
 <td>Default window geometry with size, position and docking status. Positive position values (including '0') are related to top (InitialY) and left (InitialX), negative values (including '-0') to bottom (InitialY) and right (InitialX).<br />- <code>initialWidth</code>: undefined<br />- <code>initialHeight</code>: undefined<br />- <code>initialX</code>: undefined<br />- <code>initialY</code>: undefined<br />- <code>initiallyDocked</code>: undefined<br />- <code>side</code>: undefined<br />- <code>minimizeable</code>: undefined</td>
 <td><code>{</code><br /><code>initialWidth: 240,</code><br /><code>initialHeight: 320,</code><br /><code>initialX: 0,</code><br /><code>initialY: 0,</code><br /><code>initiallyDocked: false,</code><br /><code>side: 'left',</code><br /><code>minimizeable: false</code><br /><code>}</code></td>
 </tr>
@@ -1519,7 +1539,7 @@ for customized queries and templates for the result presentation.</p>
 </tr>
 <tr>
 <td>geometry</td>
-<td><code>{</code><br /><code>initialWidth: number,</code><br /><code>initialHeight: number,</code><br /><code>initialX: number,</code><br /><code>initialY: number,</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
+<td><code>{</code><br /><code>initialWidth: {number, string  },</code><br /><code>initialHeight: {number, string  },</code><br /><code>initialX: {number, string  },</code><br /><code>initialY: {number, string  },</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
 <td>Default window geometry with size, position and docking status. Positive position values (including '0') are related to top (InitialY) and left (InitialX), negative values (including '-0') to bottom (InitialY) and right (InitialX).<br />- <code>initialWidth</code>: undefined<br />- <code>initialHeight</code>: undefined<br />- <code>initialX</code>: undefined<br />- <code>initialY</code>: undefined<br />- <code>initiallyDocked</code>: undefined<br />- <code>side</code>: undefined</td>
 <td><code>{</code><br /><code>initialWidth: 320,</code><br /><code>initialHeight: 320,</code><br /><code>initialX: 0,</code><br /><code>initialY: 0,</code><br /><code>initiallyDocked: false,</code><br /><code>side: 'left'</code><br /><code>}</code></td>
 </tr>
@@ -1673,7 +1693,7 @@ with containing a container element with id=legendcontainer.</p>
 </tr>
 <tr>
 <td>layerInfoGeometry</td>
-<td><code>{</code><br /><code>initialWidth: number,</code><br /><code>initialHeight: number,</code><br /><code>initialX: number,</code><br /><code>initialY: number,</code><br /><code>initiallyDocked: bool,</code><br /><code>}</code></td>
+<td><code>{</code><br /><code>initialWidth: {number, string  },</code><br /><code>initialHeight: {number, string  },</code><br /><code>initialX: {number, string  },</code><br /><code>initialY: {number, string  },</code><br /><code>initiallyDocked: bool,</code><br /><code>}</code></td>
 <td>Default layer info window geometry with size, position and docking status.<br />- <code>initialWidth</code>: undefined<br />- <code>initialHeight</code>: undefined<br />- <code>initialX</code>: undefined<br />- <code>initialY</code>: undefined<br />- <code>initiallyDocked</code>: undefined</td>
 <td><code>{</code><br /><code>initialWidth: 480,</code><br /><code>initialHeight: 480,</code><br /><code>initialX: null,</code><br /><code>initialY: null,</code><br /><code>initiallyDocked: false</code><br /><code>}</code></td>
 </tr>
@@ -2115,7 +2135,7 @@ custom information according to the <code>qwc-mapinfo-service</code> configurati
 </tr>
 <tr>
 <td>geometry</td>
-<td><code>{</code><br /><code>initialWidth: number,</code><br /><code>initialHeight: number,</code><br /><code>initialX: number,</code><br /><code>initialY: number,</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
+<td><code>{</code><br /><code>initialWidth: {number, string  },</code><br /><code>initialHeight: {number, string  },</code><br /><code>initialX: {number, string  },</code><br /><code>initialY: {number, string  },</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
 <td>Default window geometry with size, position and docking status. A locked window is not closeable and not resizeable. Positive position values (including '0') are related to top (InitialY) and left (InitialX), negative values (including '-0') to bottom (InitialY) and right (InitialX).<br />- <code>initialWidth</code>: undefined<br />- <code>initialHeight</code>: undefined<br />- <code>initialX</code>: undefined<br />- <code>initialY</code>: undefined<br />- <code>initiallyDocked</code>: undefined<br />- <code>side</code>: undefined</td>
 <td><code>{</code><br /><code>initialWidth: 320,</code><br /><code>initialHeight: 320,</code><br /><code>initialX: 0,</code><br /><code>initialY: 0,</code><br /><code>initiallyDocked: false,</code><br /><code>side: 'left'</code><br /><code>}</code></td>
 </tr>
@@ -2380,7 +2400,7 @@ revision is published (specified via newsRev prop).</p>
 <tbody>
 <tr>
 <td>geometry</td>
-<td><code>{</code><br /><code>initialWidth: number,</code><br /><code>initialHeight: number,</code><br /><code>initialX: number,</code><br /><code>initialY: number,</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
+<td><code>{</code><br /><code>initialWidth: {number, string  },</code><br /><code>initialHeight: {number, string  },</code><br /><code>initialX: {number, string  },</code><br /><code>initialY: {number, string  },</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
 <td>Default window geometry with size, position and docking status. Positive position values (including '0') are related to top (InitialY) and left (InitialX), negative values (including '-0') to bottom (InitialY) and right (InitialX).<br />- <code>initialWidth</code>: undefined<br />- <code>initialHeight</code>: undefined<br />- <code>initialX</code>: undefined<br />- <code>initialY</code>: undefined<br />- <code>initiallyDocked</code>: undefined<br />- <code>side</code>: undefined</td>
 <td><code>{</code><br /><code>initialWidth: 480,</code><br /><code>initialHeight: 640,</code><br /><code>initialX: 0,</code><br /><code>initialY: 0,</code><br /><code>initiallyDocked: true,</code><br /><code>side: 'left'</code><br /><code>}</code></td>
 </tr>
@@ -2406,6 +2426,7 @@ revision is published (specified via newsRev prop).</p>
 </table>
 <h2 id="overviewmap">OverviewMap<a name="overviewmap"></a><a class="headerlink" href="#overviewmap" title="Permanent link">&para;</a></h2>
 <p>Overview map support for the map component.</p>
+<p>Additionally to the standard OpenLayers OverviewMap behaviour, you can shift+select a target map extent in the OverviewMap.</p>
 <table>
 <thead>
 <tr>
@@ -2417,10 +2438,28 @@ revision is published (specified via newsRev prop).</p>
 </thead>
 <tbody>
 <tr>
+<td>fixedView</td>
+<td><code>{</code><br /><code>center: array,</code><br /><code>scale: number,</code><br /><code>}</code></td>
+<td>A fixed center / scale (denominator) for the overview map.<br />- <code>center</code>: The center of the fixed overview map.<br />- <code>scale</code>: The scale of the fixed overview map.</td>
+<td><code>undefined</code></td>
+</tr>
+<tr>
+<td>height</td>
+<td><code>number</code></td>
+<td>The height of the overview map, in pixels.</td>
+<td><code>200</code></td>
+</tr>
+<tr>
 <td>options</td>
 <td><code>object</code></td>
 <td>See <a href="https://openlayers.org/en/latest/apidoc/module-ol_control_OverviewMap-OverviewMap.html">OpenLayers API doc</a> for general options.<br /> Additionally, you can specify:<br /> - <code>layer</code>: Custom overview layer, in the same form as background layer definitions (<code>{type: "&lt;wms|wmts&gt;", "url": ...}</code>).<br /> - <code>viewOptions</code>: Options for the OverviewMap View, see <a href="https://openlayers.org/en/latest/apidoc/module-ol_View.html">OpenLayers API doc</a>.</td>
 <td><code>{}</code></td>
+</tr>
+<tr>
+<td>width</td>
+<td><code>number</code></td>
+<td>The width of the overview map, in pixels.</td>
+<td><code>200</code></td>
 </tr>
 </tbody>
 </table>
@@ -2802,7 +2841,7 @@ an aggregated report for all selected features.</p>
 </tr>
 <tr>
 <td>geometry</td>
-<td><code>{</code><br /><code>initialWidth: number,</code><br /><code>initialHeight: number,</code><br /><code>initialX: number,</code><br /><code>initialY: number,</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
+<td><code>{</code><br /><code>initialWidth: {number, string  },</code><br /><code>initialHeight: {number, string  },</code><br /><code>initialX: {number, string  },</code><br /><code>initialY: {number, string  },</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
 <td>Default window geometry with size, position and docking status. Positive position values (including '0') are related to top (InitialY) and left (InitialX), negative values (including '-0') to bottom (InitialY) and right (InitialX).<br />- <code>initialWidth</code>: undefined<br />- <code>initialHeight</code>: undefined<br />- <code>initialX</code>: undefined<br />- <code>initialY</code>: undefined<br />- <code>initiallyDocked</code>: undefined<br />- <code>side</code>: undefined</td>
 <td><code>{</code><br /><code>initialWidth: 480,</code><br /><code>initialHeight: 640,</code><br /><code>initialX: 0,</code><br /><code>initialY: 0,</code><br /><code>initiallyDocked: true,</code><br /><code>side: 'left'</code><br /><code>}</code></td>
 </tr>
@@ -2965,7 +3004,7 @@ an aggregated report for all selected features.</p>
 <tbody>
 <tr>
 <td>geometry</td>
-<td><code>{</code><br /><code>initialWidth: number,</code><br /><code>initialHeight: number,</code><br /><code>initialX: number,</code><br /><code>initialY: number,</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
+<td><code>{</code><br /><code>initialWidth: {number, string  },</code><br /><code>initialHeight: {number, string  },</code><br /><code>initialX: {number, string  },</code><br /><code>initialY: {number, string  },</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
 <td>Default window geometry with size, position and docking status. A locked window is not closeable and not resizeable. Positive position values (including '0') are related to top (InitialY) and left (InitialX), negative values (including '-0') to bottom (InitialY) and right (InitialX).<br />- <code>initialWidth</code>: undefined<br />- <code>initialHeight</code>: undefined<br />- <code>initialX</code>: undefined<br />- <code>initialY</code>: undefined<br />- <code>initiallyDocked</code>: undefined<br />- <code>side</code>: undefined</td>
 <td><code>{</code><br /><code>initialWidth: 480,</code><br /><code>initialHeight: 480,</code><br /><code>initialX: null,</code><br /><code>initialY: null,</code><br /><code>initiallyDocked: false</code><br /><code>}</code></td>
 </tr>
@@ -3218,7 +3257,7 @@ and controlling layers in a single interface.</p>
 <tr>
 <td>hideAddThemeButton</td>
 <td><code>bool</code></td>
-<td>Whether to hide the add theme button. Note: the button will also be hidden if the global option <code>allowAddingOtherThemes</code> is <code>false</code>.</td>
+<td>Whether to hide the add theme button. Note: the button will also be hidden if the global option <code>allowAddingOtherThemes</code> is <code>false</code>. Themes flagged <code>addOnly</code> always show it.</td>
 <td><code>undefined</code></td>
 </tr>
 <tr>
@@ -3339,7 +3378,7 @@ and controlling layers in a single interface.</p>
 </tr>
 <tr>
 <td>geometry</td>
-<td><code>{</code><br /><code>initialWidth: number,</code><br /><code>initialHeight: number,</code><br /><code>initialX: number,</code><br /><code>initialY: number,</code><br /><code>initiallyDocked: bool,</code><br /><code>}</code></td>
+<td><code>{</code><br /><code>initialWidth: {number, string  },</code><br /><code>initialHeight: {number, string  },</code><br /><code>initialX: {number, string  },</code><br /><code>initialY: {number, string  },</code><br /><code>initiallyDocked: bool,</code><br /><code>}</code></td>
 <td>Default window geometry with size, position and docking status. Positive position values (including '0') are related to top (InitialY) and left (InitialX), negative values (including '-0') to bottom (InitialY) and right (InitialX).<br />- <code>initialWidth</code>: undefined<br />- <code>initialHeight</code>: undefined<br />- <code>initialX</code>: undefined<br />- <code>initialY</code>: undefined<br />- <code>initiallyDocked</code>: undefined</td>
 <td><code>{</code><br /><code>initialWidth: 800,</code><br /><code>initialHeight: 320,</code><br /><code>initiallyDocked: true</code><br /><code>}</code></td>
 </tr>
@@ -3502,7 +3541,7 @@ queried via GetFeatureInfo.</p>
 </tr>
 <tr>
 <td>geometry</td>
-<td><code>{</code><br /><code>initialWidth: number,</code><br /><code>initialHeight: number,</code><br /><code>initialX: number,</code><br /><code>initialY: number,</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
+<td><code>{</code><br /><code>initialWidth: {number, string  },</code><br /><code>initialHeight: {number, string  },</code><br /><code>initialX: {number, string  },</code><br /><code>initialY: {number, string  },</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
 <td>Default window geometry with size, position and docking status. Positive position values (including '0') are related to top (InitialY) and left (InitialX), negative values (including '-0') to bottom (InitialY) and right (InitialX).<br />- <code>initialWidth</code>: undefined<br />- <code>initialHeight</code>: undefined<br />- <code>initialX</code>: undefined<br />- <code>initialY</code>: undefined<br />- <code>initiallyDocked</code>: undefined<br />- <code>side</code>: undefined</td>
 <td><code>{</code><br /><code>initialWidth: 240,</code><br /><code>initialHeight: 320,</code><br /><code>initialX: 0,</code><br /><code>initialY: 0,</code><br /><code>initiallyDocked: false,</code><br /><code>side: 'left'</code><br /><code>}</code></td>
 </tr>
@@ -3528,6 +3567,12 @@ queried via GetFeatureInfo.</p>
 <td><code>'top'</code></td>
 </tr>
 <tr>
+<td>controlsSpeed</td>
+<td><code>{</code><br /><code>pan: number,</code><br /><code>tilt: number,</code><br /><code>zoom: number,</code><br /><code>}</code></td>
+<td>The pan/tilt/zoom speed when navigating with the respective map controls.<br />- <code>pan</code>: undefined<br />- <code>tilt</code>: undefined<br />- <code>zoom</code>: undefined</td>
+<td><code>{pan: 1, tilt: 1, zoom: 1}</code></td>
+</tr>
+<tr>
 <td>defaultColorLayerVisibility</td>
 <td><code>bool</code></td>
 <td>Whether 2D layers should be visible by default when opening the 3D view.</td>
@@ -3538,6 +3583,12 @@ queried via GetFeatureInfo.</p>
 <td><code>number</code></td>
 <td>The default field of view (<code>20</code>: min, <code>100</code>: max).</td>
 <td><code>30</code></td>
+</tr>
+<tr>
+<td>defaultLabelOffset</td>
+<td><code>number</code></td>
+<td>The default offset (=leader line length) for labels.</td>
+<td><code>80</code></td>
 </tr>
 <tr>
 <td>defaultPointSize</td>
@@ -3565,7 +3616,7 @@ queried via GetFeatureInfo.</p>
 </tr>
 <tr>
 <td>geometry</td>
-<td><code>{</code><br /><code>initialWidth: number,</code><br /><code>initialHeight: number,</code><br /><code>initialX: number,</code><br /><code>initialY: number,</code><br /><code>initiallyDocked: bool,</code><br /><code>}</code></td>
+<td><code>{</code><br /><code>initialWidth: {number, string  },</code><br /><code>initialHeight: {number, string  },</code><br /><code>initialX: {number, string  },</code><br /><code>initialY: {number, string  },</code><br /><code>initiallyDocked: bool,</code><br /><code>}</code></td>
 <td>Default window geometry.<br />- <code>initialWidth</code>: undefined<br />- <code>initialHeight</code>: undefined<br />- <code>initialX</code>: undefined<br />- <code>initialY</code>: undefined<br />- <code>initiallyDocked</code>: undefined</td>
 <td><code>{</code><br /><code>initialWidth: 600,</code><br /><code>initialHeight: 800,</code><br /><code>initialX: 0,</code><br /><code>initialY: 0,</code><br /><code>initiallyDocked: true</code><br /><code>}</code></td>
 </tr>
@@ -3758,6 +3809,12 @@ zoom level.</p>
 <td>Whether to show the thumbnails of the group children when hovering a group item.</td>
 <td><code>undefined</code></td>
 </tr>
+<tr>
+<td>showOpacitySlider</td>
+<td><code>bool</code></td>
+<td>Whether to show a slider to control the background opacity.</td>
+<td><code>true</code></td>
+</tr>
 </tbody>
 </table>
 <h2 id="bottombar3d">BottomBar3D<a name="bottombar3d"></a><a class="headerlink" href="#bottombar3d" title="Permanent link">&para;</a></h2>
@@ -3782,6 +3839,24 @@ zoom level.</p>
 </table>
 <h2 id="compare3d">Compare3D<a name="compare3d"></a><a class="headerlink" href="#compare3d" title="Permanent link">&para;</a></h2>
 <p>Split-screen and compare objects in the 3D map.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arrowScale</td>
+<td><code>number</code></td>
+<td>Scale factor for the arrow size.</td>
+<td><code>1</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="draw3d">Draw3D<a name="draw3d"></a><a class="headerlink" href="#draw3d" title="Permanent link">&para;</a></h2>
 <p>Draw objects in the 3D map.</p>
 <h2 id="exportobjects3d">ExportObjects3D<a name="exportobjects3d"></a><a class="headerlink" href="#exportobjects3d" title="Permanent link">&para;</a></h2>
@@ -3802,7 +3877,7 @@ zoom level.</p>
 <tbody>
 <tr>
 <td>geometry</td>
-<td><code>{</code><br /><code>initialWidth: number,</code><br /><code>initialHeight: number,</code><br /><code>initialX: number,</code><br /><code>initialY: number,</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
+<td><code>{</code><br /><code>initialWidth: {number, string  },</code><br /><code>initialHeight: {number, string  },</code><br /><code>initialX: {number, string  },</code><br /><code>initialY: {number, string  },</code><br /><code>initiallyDocked: bool,</code><br /><code>side: string,</code><br /><code>}</code></td>
 <td>Default window geometry with size, position and docking status. Positive position values (including '0') are related to top (InitialY) and left (InitialX), negative values (including '-0') to bottom (InitialY) and right (InitialX).<br />- <code>initialWidth</code>: undefined<br />- <code>initialHeight</code>: undefined<br />- <code>initialX</code>: undefined<br />- <code>initialY</code>: undefined<br />- <code>initiallyDocked</code>: undefined<br />- <code>side</code>: undefined</td>
 <td><code>{</code><br /><code>initialWidth: 240,</code><br /><code>initialHeight: 320,</code><br /><code>initialX: 0,</code><br /><code>initialY: 0,</code><br /><code>initiallyDocked: false,</code><br /><code>side: 'left'</code><br /><code>}</code></td>
 </tr>

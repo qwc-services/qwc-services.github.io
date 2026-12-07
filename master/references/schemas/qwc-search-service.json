@@ -20,74 +20,84 @@
       "title": "Config options",
       "type": "object",
       "properties": {
-        "search_backend": {
-          "description": "Search backend: solr or pg. Default: solr.",
+        "db_url": {
+          "description": "Default DB connection for geometry result query (solr) / DB connection string for search queries (pg).",
+          "default": null,
           "type": "string"
         },
-        "solr_service_url": {
-          "description": "SOLR service URL",
-          "type": "string"
-        },
-        "solr_service_auth": {
-          "description": "SOLR service basic authentication. Default: None",
-          "type": "object",
-          "properties": {
-            "username": {
-              "description": "Username for SOLR service authentication",
-              "type": "string"
-            },
-            "password": {
-              "description": "Password for SOLR service authentication",
-              "type": "string"
-            }
-          }
-        },
-        "search_result_sort": {
-          "description": "Search result ordering for solr search results. Default: search_result_sort",
-          "type": "string"
+        "facet_search_limit": {
+          "description": "Search result limit per facet. Controls the `facetlimit` parameter passed to the `pg_feature_query`. Note: `facet_search_limit + 1` will be passed to the query, and the results will be limited to `pg_facet_search_limit` in the backed, in order to discover where more than `facet_search_limit` results exist, in which case the backend will return `count: -1` in the facet result counts.",
+          "default": 50,
+          "type": "number"
         },
         "pg_feature_query": {
           "description": "Postgres feature query SQL. You can use the placeholder parameters `:term` (full search string), `:terms` (list of words of the search string), `:thres` (similarity threshold), `:facets` (the permitted search facets, as a list) and `:facetlimit` (maximum number of results per facet). The query must return the columns display, facet_id, id_field_name, feature_id, bbox (as a `[xmin,ymin,xmax,ymax]` string), srid.",
+          "default": null,
           "type": "string"
         },
         "pg_feature_query_template": {
           "description": "Jinja template string to generate the feature query SQL. The following variables are passed to the template: `searchtext` (the full search text, as a string), `words` (the single words of the search text, as an array), `facets` (the permitted search facets, as an array) and `facetlimit` (maximum number of results per facet). The generated SQL can accept the same placeholder parameters and must return the columns as documented in `pg_feature_query`.",
+          "default": null,
           "type": "string"
         },
         "pg_layer_query": {
           "description": "Postgres layer query SQL. You can use the placeholder parameters `:term` (full search string), `:terms` (list of words of the search string), `:thres` (similarity threshold) and `:facets` (the permitted search facets, as a list). The query must return the columns display, dataproduct_id, dset_info, sublayers, stacktype.",
+          "default": null,
           "type": "string"
         },
         "pg_layer_query_template": {
           "description": "Jinja template string to generate the layer query SQL. The following variables are passed to the template: `searchtext` (the full search text, as a string), `words` (the single words of the search text, as an array) and `facets` (the permitted search facets, as an array). The generated SQL can accept the same placeholder parameters and must return the columns as documented in `pg_layer_query`.",
+          "default": null,
           "type": "string"
         },
-        "trgm_similarity_threshold": {
-          "description": "Trigram similarity treshold. Default: 0.3",
-          "type": "number"
-        },
-        "word_split_re": {
-          "description": "Word split Regex",
-          "type": "string",
-          "default": "[\\s,.:;\"]+"
+        "search_backend": {
+          "description": "Search backend: solr or pg.",
+          "default": "solr",
+          "type": "string"
         },
         "search_result_limit": {
-          "description": "Result count limit per search",
-          "type": "integer",
-          "default": 50
+          "description": "Result count limit per search.",
+          "default": 50,
+          "type": "integer"
         },
-        "facet_search_limit": {
-          "description": "Search result limit per facet. Controls the `facetlimit` parameter passed to the `pg_feature_query`. Note: `facet_search_limit + 1` will be passed to the query, and the results will be limited to `pg_facet_search_limit` in the backed, in order to discover where more than `facet_search_limit` results exist, in which case the backend will return `count: -1` in the facet result counts.",
-          "type": "number",
-          "default": 50
+        "search_result_sort": {
+          "description": "Search result ordering for solr search results.",
+          "default": "score desc, sort asc",
+          "type": "string"
         },
         "set_search_result_limit_per_facet": {
           "description": "Whether to apply the `search_result_limit` per facet. Note that this will replace `facet_search_limit` with the global search limit.",
-          "type": "boolean",
-          "default": false
+          "default": false,
+          "type": "boolean"
         },
-        "db_url": {
-          "description": "Default DB connection for geometry result query",
+        "solr_service_auth": {
+          "description": "SOLR service basic authentication.",
+          "default": null,
+          "type": "object",
+          "properties": {
+            "username": {
+              "description": "Username for SOLR service authentication.",
+              "type": "string"
+            },
+            "password": {
+              "description": "Password for SOLR service authentication.",
+              "type": "string"
+            }
+          }
+        },
+        "solr_service_url": {
+          "description": "SOLR service URL.",
+          "default": "http://localhost:8983/solr/gdi/select",
+          "type": "string"
+        },
+        "trgm_similarity_threshold": {
+          "description": "Trigram similarity treshold.",
+          "default": 0.3,
+          "type": "number"
+        },
+        "word_split_re": {
+          "description": "Word split Regex.",
+          "default": "[\\s,.:;\"]+",
           "type": "string"
         }
       },

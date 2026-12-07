@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
-    <title>qwc-docker upgrade notes - QWC - 2026.11.07</title>
+    <title>qwc-docker upgrade notes - QWC - 2026.12.06</title>
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css" />
@@ -33,7 +33,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href="../.." class="icon icon-home"> QWC - 2026.11.07
+          <a href="../.." class="icon icon-home"> QWC - 2026.12.06
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" title="Type search term here" />
@@ -126,7 +126,7 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../..">QWC - 2026.11.07</a>
+          <a href="../..">QWC - 2026.12.06</a>
         
       </nav>
       <div class="wy-nav-content">
@@ -144,7 +144,20 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h2 id="qwc-qgis-server-plugin-changes">QWC QGIS Server plugin changes<a class="headerlink" href="#qwc-qgis-server-plugin-changes" title="Permanent link">&para;</a></h2>
+                <h2 id="schema-validation-changes">Schema validation changes<a class="headerlink" href="#schema-validation-changes" title="Permanent link">&para;</a></h2>
+<p>As of the <code>v2026.12.06</code> mass image update, QWC Services now offer endpoints to validate service configurations via <code>/validate_config</code>.  The QWC ConfigGenerator will attempt to discover available config validation endpoints by scanning the network for all <code>qwc-service</code> network aliases. To this end, you can specify the <code>qwc-service</code> alias for each relevant container in your <code>docker-compose.yml</code>, i.e.:</p>
+<pre><code class="language-yml">  qwc-ogc-service:
+    image: ...
+    networks:
+      default:
+        aliases:
+          - qwc-service
+  ...
+</code></pre>
+<p>If you are using a custom docker network, change <code>default</code> with the name of your network.</p>
+<p>The advantage of using the service validation endpoints, instead of the schemas bundled in the <code>qwc-config-generator</code> images, is that the schemas will always match the actually running QWC service (relevant i.e. if you mix lts images with master branch images), and the service validation endpoints will also honour the config values set as environment variables in the container environment.</p>
+<p>The bundled schemas in <code>qwc-config-generator</code> remain available as a fallback.</p>
+<h2 id="qwc-qgis-server-plugin-changes">QWC QGIS Server plugin changes<a class="headerlink" href="#qwc-qgis-server-plugin-changes" title="Permanent link">&para;</a></h2>
 <p>As of <code>v2026.10.23</code>, QWC QGIS Server plugins are included in <code>qwc-qgis-server</code> Docker image itself, rather than having to be explicitly mounted from an external location as a volume.</p>
 <p>Plugins stay disabled by default, and need to be explicitly enabled via the <code>ENABLED_PLUGINS</code> Env-Var, see the <a href="https://github.com/qwc-services/qwc-qgis-server#plugins"><code>qwc-qgis-server</code> README</a>.</p>
 <p>Plugins can still be manually mounted as volumes, so existing setups should run without requiring any change. It is however recommended to switch to the embedded QWC QGIS Server plugins instead, as this will ensure plugin updates are automatically obtained when updating the <code>qwc-qgis-server</code> image.</p>

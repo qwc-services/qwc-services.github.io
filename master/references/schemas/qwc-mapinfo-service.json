@@ -21,45 +21,53 @@
       "type": "object",
       "properties": {
         "db_url": {
-          "description": "DB connection for info queries",
+          "description": "DB connection for info queries.",
+          "default": null,
           "type": "string"
         },
         "info_table": {
-          "description": "Table to use",
+          "description": "Table to use.",
+          "default": null,
           "type": "string"
         },
         "info_geom_col": {
-          "description": "Geometry column in table",
+          "description": "Geometry column in table.",
+          "default": null,
           "type": "string"
         },
         "info_display_col": {
-          "description": "Display text column in table",
+          "description": "Display text column in table.",
+          "default": null,
           "type": "string"
         },
         "info_title": {
-          "description": "Display title",
+          "description": "Display title.",
+          "default": null,
           "type": ["string", "array"],
           "items": {
             "type": "string"
           }
         },
         "info_id": {
-          "description": "ID for permission checks",
+          "description": "ID for permission checks.",
+          "default": null,
           "type": "string"
         },
         "info_where": {
-          "description": "Additional WHERE query",
+          "description": "Additional WHERE query.",
+          "default": null,
           "type": "string"
         },
         "queries": {
-          "title": "Info queries",
+          "description": "Info queries.",
+          "default": null,
           "type": "array",
           "items": {
             "title": "Query",
             "type": "object",
             "properties": {
               "db_url": {
-                "description": "DB connection for info queries",
+                "description": "DB connection for info queries.",
                 "type": "string"
               },
               "info_table": {
@@ -67,30 +75,30 @@
                 "type": "string"
               },
               "info_geom_col": {
-                "description": "Geometry column in table",
+                "description": "Geometry column in table.",
                 "type": "string"
               },
               "info_display_col": {
-                "description": "Display text column in table",
+                "description": "Display text column in table.",
                 "type": "string"
               },
               "info_title": {
-                "description": "Display title",
+                "description": "Display title.",
                 "type": ["string", "array"],
                 "items": {
                   "type": "string"
                 }
               },
               "info_id": {
-                "description": "ID for permission checks",
+                "description": "ID for permission checks.",
                 "type": "string"
               },
               "info_where": {
-                "description": "Additional WHERE query",
+                "description": "Additional WHERE query.",
                 "type": "string"
               },
               "info_sql": {
-                "description": "SQL query text",
+                "description": "SQL query text.",
                 "type": "string"
               }
             },
@@ -111,7 +119,8 @@
                   "info_title"
                 ]
               }
-            ]
+            ],
+            "additionalProperties": false
           }
         }
       },
@@ -137,7 +146,8 @@
             "queries"
           ]
         }
-      ]
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

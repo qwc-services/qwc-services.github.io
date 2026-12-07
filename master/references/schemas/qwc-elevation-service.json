@@ -22,10 +22,12 @@
       "properties": {
         "elevation_dataset": {
           "description": "Elevation dataset (file or URL). Example: https://data.sourcepole.com/srtm_1km_3857.tif",
+          "default": null,
           "type": "string"
         },
         "elevation_datasets": {
           "description": "List of elevation datasets to use for elevation queries.",
+          "default": [],
           "type": "array",
           "items": {
             "type": "object",
@@ -41,7 +43,8 @@
             }
           }
         }
-      }
+      },
+      "additionalProperties": false
     }
   },
   "required": [

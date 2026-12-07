@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
-    <title>Themes - QWC - 2026.11.07</title>
+    <title>Themes - QWC - 2026.12.06</title>
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css" />
@@ -33,7 +33,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href="../.." class="icon icon-home"> QWC - 2026.11.07
+          <a href="../.." class="icon icon-home"> QWC - 2026.12.06
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" title="Type search term here" />
@@ -156,7 +156,7 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../..">QWC - 2026.11.07</a>
+          <a href="../..">QWC - 2026.12.06</a>
         
       </nav>
       <div class="wy-nav-content">
@@ -396,6 +396,11 @@ sslmode=disable
 <td><code>additionalMouseCrs</code></td>
 <td>array of string</td>
 <td>Additional projections for displaying the mouse position, as EPSG codes. WGS84 and mapCrs are available by default, other projections must be defined in config.json.</td>
+</tr>
+<tr>
+<td><code>addOnly</code></td>
+<td>boolean</td>
+<td>Whether the theme can only be added to the current map as additional layers, but not opened as a theme of its own.</td>
 </tr>
 <tr>
 <td><code>attribution</code></td>
@@ -640,7 +645,7 @@ sslmode=disable
 <tr>
 <td><code>mapTips</code></td>
 <td>boolean | null</td>
-<td>Whether map tips are enabled by default. If null or not set, defaultMapTips applies.</td>
+<td>Whether map tips are enabled by default. If <code>null</code>, the map tips control will not be visible. If not defined, <code>defaultMapTips</code> applies.</td>
 </tr>
 <tr>
 <td><code>minSearchScaleDenom</code></td>

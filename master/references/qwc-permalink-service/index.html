@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
-    <title>Qwc permalink service - QWC - 2026.11.07</title>
+    <title>Qwc permalink service - QWC - 2026.12.06</title>
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css" />
@@ -33,7 +33,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href="../.." class="icon icon-home"> QWC - 2026.11.07
+          <a href="../.." class="icon icon-home"> QWC - 2026.12.06
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" title="Type search term here" />
@@ -124,7 +124,7 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../..">QWC - 2026.11.07</a>
+          <a href="../..">QWC - 2026.12.06</a>
         
       </nav>
       <div class="wy-nav-content">
@@ -253,7 +253,7 @@
             />
         </svg>
     <a href="#config" onclick="anchorLink('config')">config</a></div><h4>Config options</h4><span class="badge badge-dark value-type">Type: object</span><br/>
-
+ <span class="badge badge-info no-additional">No Additional Properties</span>
 
 
 
@@ -288,8 +288,8 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_db_url" onclick="anchorLink('config_db_url')">db_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>DB connection URL. Defaults to <code>postgresql:///?service=qwc_configdb</code>.</p>
+    <a href="#config_db_url" onclick="anchorLink('config_db_url')">db_url</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "postgresql:///?service=qwc_configdb"</span><br/>
+<span class="description"><p>DB connection URL.</p>
 </span>
 
 
@@ -329,8 +329,8 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_qwc_config_schema" onclick="anchorLink('config_qwc_config_schema')">qwc_config_schema</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>The name of the DB schema which stores the qwc config. Default: qwc_config</p>
+    <a href="#config_qwc_config_schema" onclick="anchorLink('config_qwc_config_schema')">qwc_config_schema</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "qwc_config"</span><br/>
+<span class="description"><p>The name of the DB schema which stores the qwc config.</p>
 </span>
 
 
@@ -370,8 +370,8 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_permalinks_table" onclick="anchorLink('config_permalinks_table')">permalinks_table</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>Permalink table. Defaults to <code>qwc_config.permalinks</code>.</p>
+    <a href="#config_permalinks_table" onclick="anchorLink('config_permalinks_table')">permalinks_table</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>Override permalink table. If empty, defaults to <code>&lt;qwc_config_schema&gt;.permalinks</code>.</p>
 </span>
 
 
@@ -411,8 +411,8 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_user_permalink_table" onclick="anchorLink('config_user_permalink_table')">user_permalink_table</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>User permalink table. Defaults to <code>qwc_config.user_permalinks</code>.</p>
+    <a href="#config_user_permalink_table" onclick="anchorLink('config_user_permalink_table')">user_permalink_table</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>Override user permalink table. If empty, defaults to <code>&lt;qwc_config_schema&gt;.user_permalinks</code>.</p>
 </span>
 
 
@@ -452,8 +452,8 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_user_bookmark_table" onclick="anchorLink('config_user_bookmark_table')">user_bookmark_table</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>User bookmarks table. Defaults to <code>qwc_config.user_bookmarks</code>.</p>
+    <a href="#config_user_bookmark_table" onclick="anchorLink('config_user_bookmark_table')">user_bookmark_table</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>Override user bookmarks table. If empty, defaults to <code>&lt;qwc_config_schema&gt;.user_bookmarks</code>.</p>
 </span>
 
 
@@ -493,8 +493,8 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_user_visibility_presets_table" onclick="anchorLink('config_user_visibility_presets_table')">user_visibility_presets_table</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>User visibility presets table. Defaults to <code>qwc_config.user_visibility_presets</code>.</p>
+    <a href="#config_user_visibility_presets_table" onclick="anchorLink('config_user_visibility_presets_table')">user_visibility_presets_table</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>Override user visibility presets table. If empty, defaults to <code>&lt;qwc_config_schema&gt;.user_visibility_presets</code>.</p>
 </span>
 
 
@@ -534,8 +534,8 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_bookmarks_sort_order" onclick="anchorLink('config_bookmarks_sort_order')">bookmarks_sort_order</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>Bookmarks sort order, defaults to <code>date DESC, description</code>.</p>
+    <a href="#config_bookmarks_sort_order" onclick="anchorLink('config_bookmarks_sort_order')">bookmarks_sort_order</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "date DESC, description"</span><br/>
+<span class="description"><p>Bookmarks sort order.</p>
 </span>
 
 
@@ -575,8 +575,8 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_default_expiry_period" onclick="anchorLink('config_default_expiry_period')">default_expiry_period</a></div><span class="badge badge-dark value-type">Type: number</span><br/>
-<span class="description"><p>Default expiry period for permalinks, in days. Default: <code>null</code> (no expiry)</p>
+    <a href="#config_default_expiry_period" onclick="anchorLink('config_default_expiry_period')">default_expiry_period</a></div><span class="badge badge-dark value-type">Type: number</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>Default expiry period for permalinks, in days.</p>
 </span>
 
 
@@ -616,8 +616,8 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_store_bookmarks_by_userid" onclick="anchorLink('config_store_bookmarks_by_userid')">store_bookmarks_by_userid</a></div><span class="badge badge-dark value-type">Type: boolean</span><br/>
-<span class="description"><p>Whether to store bookmarks by userid instead of username. Default: <code>true</code></p>
+    <a href="#config_store_bookmarks_by_userid" onclick="anchorLink('config_store_bookmarks_by_userid')">store_bookmarks_by_userid</a></div><span class="badge badge-dark value-type">Type: boolean</span> <span class="badge badge-success default-value">Default: true</span><br/>
+<span class="description"><p>Whether to store bookmarks by userid instead of username.</p>
 </span>
 
 
@@ -635,7 +635,7 @@
 </div>
 
     <footer>
-        <p class="generated-by-footer">Generated using <a href="https://github.com/coveooss/json-schema-for-humans">json-schema-for-humans</a> on 2026-11-16 at 08:23:48 +0000</p>
+        <p class="generated-by-footer">Generated using <a href="https://github.com/coveooss/json-schema-for-humans">json-schema-for-humans</a> on 2026-12-07 at 09:56:54 +0000</p>
     </footer></body>
 <p></html></p>
               

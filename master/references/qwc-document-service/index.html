@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
-    <title>Qwc document service - QWC - 2026.11.07</title>
+    <title>Qwc document service - QWC - 2026.12.06</title>
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css" />
@@ -33,7 +33,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href="../.." class="icon icon-home"> QWC - 2026.11.07
+          <a href="../.." class="icon icon-home"> QWC - 2026.12.06
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" title="Type search term here" />
@@ -124,7 +124,7 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../..">QWC - 2026.11.07</a>
+          <a href="../..">QWC - 2026.12.06</a>
         
       </nav>
       <div class="wy-nav-content">
@@ -253,7 +253,7 @@
             />
         </svg>
     <a href="#config" onclick="anchorLink('config')">config</a></div><h4>Config options</h4><span class="badge badge-dark value-type">Type: object</span><br/>
-
+ <span class="badge badge-info no-additional">No Additional Properties</span>
 
 
 
@@ -288,7 +288,7 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_basic_auth_login_url" onclick="anchorLink('config_basic_auth_login_url')">basic_auth_login_url</a></div><span class="badge badge-dark value-type">Type: array of string</span><br/>
+    <a href="#config_basic_auth_login_url" onclick="anchorLink('config_basic_auth_login_url')">basic_auth_login_url</a></div><span class="badge badge-dark value-type">Type: array of string</span> <span class="badge badge-success default-value">Default: []</span><br/>
 <span class="description"><p>Login verification URL for requests with basic auth. Example: http://qwc-auth-service:9090/verify_login</p>
 </span>
 
@@ -336,18 +336,18 @@
         </div>
     </div>
 </div>
-<div class="accordion" id="accordionconfig_report_dir">
+<div class="accordion" id="accordionconfig_locale">
     <div class="card">
-        <div class="card-header" id="headingconfig_report_dir">
+        <div class="card-header" id="headingconfig_locale">
             <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_report_dir"
-                        aria-expanded="" aria-controls="config_report_dir" onclick="setAnchor('#config_report_dir')"><span class="property-name">report_dir</span></button>
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_locale"
+                        aria-expanded="" aria-controls="config_locale" onclick="setAnchor('#config_locale')"><span class="property-name">locale</span></button>
             </h2>
         </div>
 
-        <div id="config_report_dir"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_report_dir"
-             data-parent="#accordionconfig_report_dir">
+        <div id="config_locale"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_locale"
+             data-parent="#accordionconfig_locale">
             <div class="card-body pl-5">
 
     <div class="breadcrumbs">root
@@ -364,8 +364,8 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_report_dir" onclick="anchorLink('config_report_dir')">report_dir</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "/reports"</span><br/>
-<span class="description"><p>Directory which contains reports.</p>
+    <a href="#config_locale" onclick="anchorLink('config_locale')">locale</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "en_US"</span><br/>
+<span class="description"><p>The JVM locale, as a <code>&lt;lang&gt;_&lt;COUNTRY&gt;</code> string.</p>
 </span>
 
 
@@ -418,18 +418,18 @@
         </div>
     </div>
 </div>
-<div class="accordion" id="accordionconfig_locale">
+<div class="accordion" id="accordionconfig_report_dir">
     <div class="card">
-        <div class="card-header" id="headingconfig_locale">
+        <div class="card-header" id="headingconfig_report_dir">
             <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_locale"
-                        aria-expanded="" aria-controls="config_locale" onclick="setAnchor('#config_locale')"><span class="property-name">locale</span></button>
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_report_dir"
+                        aria-expanded="" aria-controls="config_report_dir" onclick="setAnchor('#config_report_dir')"><span class="property-name">report_dir</span></button>
             </h2>
         </div>
 
-        <div id="config_locale"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_locale"
-             data-parent="#accordionconfig_locale">
+        <div id="config_report_dir"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_report_dir"
+             data-parent="#accordionconfig_report_dir">
             <div class="card-body pl-5">
 
     <div class="breadcrumbs">root
@@ -446,8 +446,8 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_locale" onclick="anchorLink('config_locale')">locale</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "en_US"</span><br/>
-<span class="description"><p>The JVM locale, as a <code>&lt;lang&gt;_&lt;COUNTRY&gt;</code> string.</p>
+    <a href="#config_report_dir" onclick="anchorLink('config_report_dir')">report_dir</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "/reports/"</span><br/>
+<span class="description"><p>Directory which contains reports.</p>
 </span>
 
 
@@ -487,9 +487,9 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_virtualizer" onclick="anchorLink('config_virtualizer')">virtualizer</a></div><h4>JRSwapFileVirtualizer</h4><span class="badge badge-dark value-type">Type: object</span><br/>
+    <a href="#config_virtualizer" onclick="anchorLink('config_virtualizer')">virtualizer</a></div><h4>JRSwapFileVirtualizer</h4><span class="badge badge-dark value-type">Type: object</span> <span class="badge badge-success default-value">Default: {}</span><br/>
 <span class="description"><p>If configuration is set, a JRSwapFileVirtualizer is used for report generation.</p>
-</span>
+</span> <span class="badge badge-info no-additional">No Additional Properties</span>
 
 
 
@@ -1028,7 +1028,7 @@
 </div>
 
     <footer>
-        <p class="generated-by-footer">Generated using <a href="https://github.com/coveooss/json-schema-for-humans">json-schema-for-humans</a> on 2026-11-16 at 08:23:39 +0000</p>
+        <p class="generated-by-footer">Generated using <a href="https://github.com/coveooss/json-schema-for-humans">json-schema-for-humans</a> on 2026-12-07 at 09:56:45 +0000</p>
     </footer></body>
 <p></html></p>
               

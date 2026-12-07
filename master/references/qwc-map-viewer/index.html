@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
-    <title>Qwc map viewer - QWC - 2026.11.07</title>
+    <title>Qwc map viewer - QWC - 2026.12.06</title>
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css" />
@@ -33,7 +33,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href="../.." class="icon icon-home"> QWC - 2026.11.07
+          <a href="../.." class="icon icon-home"> QWC - 2026.12.06
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" title="Type search term here" />
@@ -124,7 +124,7 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../..">QWC - 2026.11.07</a>
+          <a href="../..">QWC - 2026.12.06</a>
         
       </nav>
       <div class="wy-nav-content">
@@ -253,13 +253,54 @@
             />
         </svg>
     <a href="#config" onclick="anchorLink('config')">config</a></div><h4>Config options</h4><span class="badge badge-dark value-type">Type: object</span><br/>
+ <span class="badge badge-info no-additional">No Additional Properties</span>
 
 
 
 
 
 
+<div class="accordion" id="accordionconfig_auth_required">
+    <div class="card">
+        <div class="card-header" id="headingconfig_auth_required">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_auth_required"
+                        aria-expanded="" aria-controls="config_auth_required" onclick="setAnchor('#config_auth_required')"><span class="property-name">auth_required</span></button>
+            </h2>
+        </div>
 
+        <div id="config_auth_required"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_auth_required"
+             data-parent="#accordionconfig_auth_required">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_auth_required" onclick="anchorLink('config_auth_required')">auth_required</a></div><span class="badge badge-dark value-type">Type: boolean</span> <span class="badge badge-success default-value">Default: false</span><br/>
+<span class="description"><p>Whether to enforce authentication before processing requests.</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
 <div class="accordion" id="accordionconfig_db_url">
     <div class="card">
         <div class="card-header" id="headingconfig_db_url">
@@ -288,8 +329,8 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_db_url" onclick="anchorLink('config_db_url')">db_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>DB connection URL (for user<em>info</em>fields). Can be set to an empty string if running without DB. Default: <code>postgresql:///?service=qwc_configdb</code></p>
+    <a href="#config_db_url" onclick="anchorLink('config_db_url')">db_url</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "postgresql:///?service=qwc_configdb"</span><br/>
+<span class="description"><p>DB connection URL (for user<em>info</em>fields). Can be set to an empty string if running without DB.</p>
 </span>
 
 
@@ -301,18 +342,18 @@
         </div>
     </div>
 </div>
-<div class="accordion" id="accordionconfig_qwc_config_schema">
+<div class="accordion" id="accordionconfig_display_user_info_field">
     <div class="card">
-        <div class="card-header" id="headingconfig_qwc_config_schema">
+        <div class="card-header" id="headingconfig_display_user_info_field">
             <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_qwc_config_schema"
-                        aria-expanded="" aria-controls="config_qwc_config_schema" onclick="setAnchor('#config_qwc_config_schema')"><span class="property-name">qwc_config_schema</span></button>
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_display_user_info_field"
+                        aria-expanded="" aria-controls="config_display_user_info_field" onclick="setAnchor('#config_display_user_info_field')"><span class="property-name">display_user_info_field</span></button>
             </h2>
         </div>
 
-        <div id="config_qwc_config_schema"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_qwc_config_schema"
-             data-parent="#accordionconfig_qwc_config_schema">
+        <div id="config_display_user_info_field"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_display_user_info_field"
+             data-parent="#accordionconfig_display_user_info_field">
             <div class="card-body pl-5">
 
     <div class="breadcrumbs">root
@@ -329,8 +370,8 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_qwc_config_schema" onclick="anchorLink('config_qwc_config_schema')">qwc_config_schema</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>The name of the DB schema which stores the qwc config. Default: qwc_config</p>
+    <a href="#config_display_user_info_field" onclick="anchorLink('config_display_user_info_field')">display_user_info_field</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>User info field of logged in user to display in viewer instead of <code>username</code>.</p>
 </span>
 
 
@@ -342,18 +383,18 @@
         </div>
     </div>
 </div>
-<div class="accordion" id="accordionconfig_qwc2_path">
+<div class="accordion" id="accordionconfig_extra_csp_directives">
     <div class="card">
-        <div class="card-header" id="headingconfig_qwc2_path">
+        <div class="card-header" id="headingconfig_extra_csp_directives">
             <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_qwc2_path"
-                        aria-expanded="" aria-controls="config_qwc2_path" onclick="setAnchor('#config_qwc2_path')"><span class="property-name">qwc2_path</span> <span class="badge badge-warning required-property">Required</span></button>
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_extra_csp_directives"
+                        aria-expanded="" aria-controls="config_extra_csp_directives" onclick="setAnchor('#config_extra_csp_directives')"><span class="property-name">extra_csp_directives</span></button>
             </h2>
         </div>
 
-        <div id="config_qwc2_path"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_qwc2_path"
-             data-parent="#accordionconfig_qwc2_path">
+        <div id="config_extra_csp_directives"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_extra_csp_directives"
+             data-parent="#accordionconfig_extra_csp_directives">
             <div class="card-body pl-5">
 
     <div class="breadcrumbs">root
@@ -370,8 +411,8 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_qwc2_path" onclick="anchorLink('config_qwc2_path')">qwc2_path</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>Path to QWC2 files</p>
+    <a href="#config_extra_csp_directives" onclick="anchorLink('config_extra_csp_directives')">extra_csp_directives</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>Extra Content-Security-Policy header directives</p>
 </span>
 
 
@@ -383,18 +424,18 @@
         </div>
     </div>
 </div>
-<div class="accordion" id="accordionconfig_auth_service_url">
+<div class="accordion" id="accordionconfig_flag_themes_with_restricted_content">
     <div class="card">
-        <div class="card-header" id="headingconfig_auth_service_url">
+        <div class="card-header" id="headingconfig_flag_themes_with_restricted_content">
             <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_auth_service_url"
-                        aria-expanded="" aria-controls="config_auth_service_url" onclick="setAnchor('#config_auth_service_url')"><span class="property-name">auth_service_url</span></button>
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_flag_themes_with_restricted_content"
+                        aria-expanded="" aria-controls="config_flag_themes_with_restricted_content" onclick="setAnchor('#config_flag_themes_with_restricted_content')"><span class="property-name">flag_themes_with_restricted_content</span></button>
             </h2>
         </div>
 
-        <div id="config_auth_service_url"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_auth_service_url"
-             data-parent="#accordionconfig_auth_service_url">
+        <div id="config_flag_themes_with_restricted_content"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_flag_themes_with_restricted_content"
+             data-parent="#accordionconfig_flag_themes_with_restricted_content">
             <div class="card-body pl-5">
 
     <div class="breadcrumbs">root
@@ -411,459 +452,8 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_auth_service_url" onclick="anchorLink('config_auth_service_url')">auth_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>QWC Auth Service URL</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_ccc_config_service_url">
-    <div class="card">
-        <div class="card-header" id="headingconfig_ccc_config_service_url">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_ccc_config_service_url"
-                        aria-expanded="" aria-controls="config_ccc_config_service_url" onclick="setAnchor('#config_ccc_config_service_url')"><span class="property-name">ccc_config_service_url</span></button>
-            </h2>
-        </div>
-
-        <div id="config_ccc_config_service_url"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_ccc_config_service_url"
-             data-parent="#accordionconfig_ccc_config_service_url">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_ccc_config_service_url" onclick="anchorLink('config_ccc_config_service_url')">ccc_config_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>CCC Service URL</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_data_service_url">
-    <div class="card">
-        <div class="card-header" id="headingconfig_data_service_url">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_data_service_url"
-                        aria-expanded="" aria-controls="config_data_service_url" onclick="setAnchor('#config_data_service_url')"><span class="property-name">data_service_url</span></button>
-            </h2>
-        </div>
-
-        <div id="config_data_service_url"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_data_service_url"
-             data-parent="#accordionconfig_data_service_url">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_data_service_url" onclick="anchorLink('config_data_service_url')">data_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>QWC Data Service URL</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_dataproduct_service_url">
-    <div class="card">
-        <div class="card-header" id="headingconfig_dataproduct_service_url">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_dataproduct_service_url"
-                        aria-expanded="" aria-controls="config_dataproduct_service_url" onclick="setAnchor('#config_dataproduct_service_url')"><span class="property-name">dataproduct_service_url</span></button>
-            </h2>
-        </div>
-
-        <div id="config_dataproduct_service_url"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_dataproduct_service_url"
-             data-parent="#accordionconfig_dataproduct_service_url">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_dataproduct_service_url" onclick="anchorLink('config_dataproduct_service_url')">dataproduct_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>DataProduct Service URL</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_document_service_url">
-    <div class="card">
-        <div class="card-header" id="headingconfig_document_service_url">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_document_service_url"
-                        aria-expanded="" aria-controls="config_document_service_url" onclick="setAnchor('#config_document_service_url')"><span class="property-name">document_service_url</span></button>
-            </h2>
-        </div>
-
-        <div id="config_document_service_url"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_document_service_url"
-             data-parent="#accordionconfig_document_service_url">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_document_service_url" onclick="anchorLink('config_document_service_url')">document_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>Document Service URL</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_elevation_service_url">
-    <div class="card">
-        <div class="card-header" id="headingconfig_elevation_service_url">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_elevation_service_url"
-                        aria-expanded="" aria-controls="config_elevation_service_url" onclick="setAnchor('#config_elevation_service_url')"><span class="property-name">elevation_service_url</span></button>
-            </h2>
-        </div>
-
-        <div id="config_elevation_service_url"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_elevation_service_url"
-             data-parent="#accordionconfig_elevation_service_url">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_elevation_service_url" onclick="anchorLink('config_elevation_service_url')">elevation_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>QWC Elevation Service URL</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_info_service_url">
-    <div class="card">
-        <div class="card-header" id="headingconfig_info_service_url">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_info_service_url"
-                        aria-expanded="" aria-controls="config_info_service_url" onclick="setAnchor('#config_info_service_url')"><span class="property-name">info_service_url</span></button>
-            </h2>
-        </div>
-
-        <div id="config_info_service_url"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_info_service_url"
-             data-parent="#accordionconfig_info_service_url">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_info_service_url" onclick="anchorLink('config_info_service_url')">info_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>QWC FeatureInfo Service URL</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_landreg_service_url">
-    <div class="card">
-        <div class="card-header" id="headingconfig_landreg_service_url">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_landreg_service_url"
-                        aria-expanded="" aria-controls="config_landreg_service_url" onclick="setAnchor('#config_landreg_service_url')"><span class="property-name">landreg_service_url</span></button>
-            </h2>
-        </div>
-
-        <div id="config_landreg_service_url"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_landreg_service_url"
-             data-parent="#accordionconfig_landreg_service_url">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_landreg_service_url" onclick="anchorLink('config_landreg_service_url')">landreg_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>Land Register Extract Service URL</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_legend_service_url">
-    <div class="card">
-        <div class="card-header" id="headingconfig_legend_service_url">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_legend_service_url"
-                        aria-expanded="" aria-controls="config_legend_service_url" onclick="setAnchor('#config_legend_service_url')"><span class="property-name">legend_service_url</span></button>
-            </h2>
-        </div>
-
-        <div id="config_legend_service_url"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_legend_service_url"
-             data-parent="#accordionconfig_legend_service_url">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_legend_service_url" onclick="anchorLink('config_legend_service_url')">legend_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>QWC Legend Service URL</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_mapinfo_service_url">
-    <div class="card">
-        <div class="card-header" id="headingconfig_mapinfo_service_url">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_mapinfo_service_url"
-                        aria-expanded="" aria-controls="config_mapinfo_service_url" onclick="setAnchor('#config_mapinfo_service_url')"><span class="property-name">mapinfo_service_url</span></button>
-            </h2>
-        </div>
-
-        <div id="config_mapinfo_service_url"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_mapinfo_service_url"
-             data-parent="#accordionconfig_mapinfo_service_url">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_mapinfo_service_url" onclick="anchorLink('config_mapinfo_service_url')">mapinfo_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>MapInfo Service URL</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_ogc_service_url">
-    <div class="card">
-        <div class="card-header" id="headingconfig_ogc_service_url">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_ogc_service_url"
-                        aria-expanded="" aria-controls="config_ogc_service_url" onclick="setAnchor('#config_ogc_service_url')"><span class="property-name">ogc_service_url</span> <span class="badge badge-warning required-property">Required</span></button>
-            </h2>
-        </div>
-
-        <div id="config_ogc_service_url"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_ogc_service_url"
-             data-parent="#accordionconfig_ogc_service_url">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_ogc_service_url" onclick="anchorLink('config_ogc_service_url')">ogc_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>QWC OGC Service URL</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_permalink_service_url">
-    <div class="card">
-        <div class="card-header" id="headingconfig_permalink_service_url">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_permalink_service_url"
-                        aria-expanded="" aria-controls="config_permalink_service_url" onclick="setAnchor('#config_permalink_service_url')"><span class="property-name">permalink_service_url</span></button>
-            </h2>
-        </div>
-
-        <div id="config_permalink_service_url"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_permalink_service_url"
-             data-parent="#accordionconfig_permalink_service_url">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_permalink_service_url" onclick="anchorLink('config_permalink_service_url')">permalink_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>QWC Permalink Service URL</p>
+    <a href="#config_flag_themes_with_restricted_content" onclick="anchorLink('config_flag_themes_with_restricted_content')">flag_themes_with_restricted_content</a></div><span class="badge badge-dark value-type">Type: boolean</span> <span class="badge badge-success default-value">Default: false</span><br/>
+<span class="description"><p>Whether flag themes which are permitted but have restricted content.</p>
 </span>
 
 
@@ -903,570 +493,8 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_internal_permalink_service_url" onclick="anchorLink('config_internal_permalink_service_url')">internal_permalink_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
+    <a href="#config_internal_permalink_service_url" onclick="anchorLink('config_internal_permalink_service_url')">internal_permalink_service_url</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "http://qwc-permalink-service:9090"</span><br/>
 <span class="description"><p>Internal QWC Permalink Service URL</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_plotinfo_service_url">
-    <div class="card">
-        <div class="card-header" id="headingconfig_plotinfo_service_url">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_plotinfo_service_url"
-                        aria-expanded="" aria-controls="config_plotinfo_service_url" onclick="setAnchor('#config_plotinfo_service_url')"><span class="property-name">plotinfo_service_url</span></button>
-            </h2>
-        </div>
-
-        <div id="config_plotinfo_service_url"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_plotinfo_service_url"
-             data-parent="#accordionconfig_plotinfo_service_url">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_plotinfo_service_url" onclick="anchorLink('config_plotinfo_service_url')">plotinfo_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>PlotInfo Service URL</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_print_service_url">
-    <div class="card">
-        <div class="card-header" id="headingconfig_print_service_url">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_print_service_url"
-                        aria-expanded="" aria-controls="config_print_service_url" onclick="setAnchor('#config_print_service_url')"><span class="property-name">print_service_url</span></button>
-            </h2>
-        </div>
-
-        <div id="config_print_service_url"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_print_service_url"
-             data-parent="#accordionconfig_print_service_url">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_print_service_url" onclick="anchorLink('config_print_service_url')">print_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>QWC Print Service URL</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_search_data_service_url">
-    <div class="card">
-        <div class="card-header" id="headingconfig_search_data_service_url">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_search_data_service_url"
-                        aria-expanded="" aria-controls="config_search_data_service_url" onclick="setAnchor('#config_search_data_service_url')"><span class="property-name">search_data_service_url</span></button>
-            </h2>
-        </div>
-
-        <div id="config_search_data_service_url"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_search_data_service_url"
-             data-parent="#accordionconfig_search_data_service_url">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_search_data_service_url" onclick="anchorLink('config_search_data_service_url')">search_data_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>QWC Search Result Service URL</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_search_service_url">
-    <div class="card">
-        <div class="card-header" id="headingconfig_search_service_url">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_search_service_url"
-                        aria-expanded="" aria-controls="config_search_service_url" onclick="setAnchor('#config_search_service_url')"><span class="property-name">search_service_url</span></button>
-            </h2>
-        </div>
-
-        <div id="config_search_service_url"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_search_service_url"
-             data-parent="#accordionconfig_search_service_url">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_search_service_url" onclick="anchorLink('config_search_service_url')">search_service_url</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>QWC Search Service URL</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_show_restricted_themes">
-    <div class="card">
-        <div class="card-header" id="headingconfig_show_restricted_themes">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_show_restricted_themes"
-                        aria-expanded="" aria-controls="config_show_restricted_themes" onclick="setAnchor('#config_show_restricted_themes')"><span class="property-name">show_restricted_themes</span></button>
-            </h2>
-        </div>
-
-        <div id="config_show_restricted_themes"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_show_restricted_themes"
-             data-parent="#accordionconfig_show_restricted_themes">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_show_restricted_themes" onclick="anchorLink('config_show_restricted_themes')">show_restricted_themes</a></div><span class="badge badge-dark value-type">Type: boolean</span><br/>
-<span class="description"><p>Whether to insert placeholder items for restricted themes in themes.json</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_show_restricted_themes_whitelist">
-    <div class="card">
-        <div class="card-header" id="headingconfig_show_restricted_themes_whitelist">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_show_restricted_themes_whitelist"
-                        aria-expanded="" aria-controls="config_show_restricted_themes_whitelist" onclick="setAnchor('#config_show_restricted_themes_whitelist')"><span class="property-name">show_restricted_themes_whitelist</span></button>
-            </h2>
-        </div>
-
-        <div id="config_show_restricted_themes_whitelist"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_show_restricted_themes_whitelist"
-             data-parent="#accordionconfig_show_restricted_themes_whitelist">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_show_restricted_themes_whitelist" onclick="anchorLink('config_show_restricted_themes_whitelist')">show_restricted_themes_whitelist</a></div><span class="badge badge-dark value-type">Type: array of string</span><br/>
-<span class="description"><p>Whitelist of restricted theme names to include in themes.json. If empty, all restricted themes are shown.</p>
-</span>
-
-
-
-
-
-         <span class="badge badge-info no-additional">No Additional Items</span><h4>Each item of this array must be:</h4>
-    <div class="card">
-        <div class="card-body items-definition" id="config_show_restricted_themes_whitelist_items">
-
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_show_restricted_themes_whitelist" onclick="anchorLink('config_show_restricted_themes_whitelist')">show_restricted_themes_whitelist</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_show_restricted_themes_whitelist_items" onclick="anchorLink('config_show_restricted_themes_whitelist_items')">show_restricted_themes_whitelist items</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-
-
-
-
-
-
-
-        </div>
-    </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_flag_themes_with_restricted_content">
-    <div class="card">
-        <div class="card-header" id="headingconfig_flag_themes_with_restricted_content">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_flag_themes_with_restricted_content"
-                        aria-expanded="" aria-controls="config_flag_themes_with_restricted_content" onclick="setAnchor('#config_flag_themes_with_restricted_content')"><span class="property-name">flag_themes_with_restricted_content</span></button>
-            </h2>
-        </div>
-
-        <div id="config_flag_themes_with_restricted_content"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_flag_themes_with_restricted_content"
-             data-parent="#accordionconfig_flag_themes_with_restricted_content">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_flag_themes_with_restricted_content" onclick="anchorLink('config_flag_themes_with_restricted_content')">flag_themes_with_restricted_content</a></div><span class="badge badge-dark value-type">Type: boolean</span><br/>
-<span class="description"><p>Whether flag themes which are permitted but have restricted content.</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_redirect_restricted_themes_to_auth">
-    <div class="card">
-        <div class="card-header" id="headingconfig_redirect_restricted_themes_to_auth">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_redirect_restricted_themes_to_auth"
-                        aria-expanded="" aria-controls="config_redirect_restricted_themes_to_auth" onclick="setAnchor('#config_redirect_restricted_themes_to_auth')"><span class="property-name">redirect_restricted_themes_to_auth</span></button>
-            </h2>
-        </div>
-
-        <div id="config_redirect_restricted_themes_to_auth"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_redirect_restricted_themes_to_auth"
-             data-parent="#accordionconfig_redirect_restricted_themes_to_auth">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_redirect_restricted_themes_to_auth" onclick="anchorLink('config_redirect_restricted_themes_to_auth')">redirect_restricted_themes_to_auth</a></div><span class="badge badge-dark value-type">Type: boolean</span><br/>
-<span class="description"><p>Whether to redirect to login on auth service if requesting a restricted theme in URL params</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_redirect_to_auth_if_no_permitted_themes">
-    <div class="card">
-        <div class="card-header" id="headingconfig_redirect_to_auth_if_no_permitted_themes">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_redirect_to_auth_if_no_permitted_themes"
-                        aria-expanded="" aria-controls="config_redirect_to_auth_if_no_permitted_themes" onclick="setAnchor('#config_redirect_to_auth_if_no_permitted_themes')"><span class="property-name">redirect_to_auth_if_no_permitted_themes</span></button>
-            </h2>
-        </div>
-
-        <div id="config_redirect_to_auth_if_no_permitted_themes"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_redirect_to_auth_if_no_permitted_themes"
-             data-parent="#accordionconfig_redirect_to_auth_if_no_permitted_themes">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_redirect_to_auth_if_no_permitted_themes" onclick="anchorLink('config_redirect_to_auth_if_no_permitted_themes')">redirect_to_auth_if_no_permitted_themes</a></div><span class="badge badge-dark value-type">Type: boolean</span><br/>
-<span class="description"><p>Whether to redirect to login on auth service if no themes are permitted</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_user_info_fields">
-    <div class="card">
-        <div class="card-header" id="headingconfig_user_info_fields">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_user_info_fields"
-                        aria-expanded="" aria-controls="config_user_info_fields" onclick="setAnchor('#config_user_info_fields')"><span class="property-name">user_info_fields</span></button>
-            </h2>
-        </div>
-
-        <div id="config_user_info_fields"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_user_info_fields"
-             data-parent="#accordionconfig_user_info_fields">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_user_info_fields" onclick="anchorLink('config_user_info_fields')">user_info_fields</a></div><span class="badge badge-dark value-type">Type: array of string</span><br/>
-<span class="description"><p>List of user info fields to read from DB (if db_url is set) or from JWT identity</p>
-</span>
-
-
-
-
-
-         <span class="badge badge-info no-additional">No Additional Items</span><h4>Each item of this array must be:</h4>
-    <div class="card">
-        <div class="card-body items-definition" id="config_user_info_fields_items">
-
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_user_info_fields" onclick="anchorLink('config_user_info_fields')">user_info_fields</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_user_info_fields_items" onclick="anchorLink('config_user_info_fields_items')">user_info_fields items</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-
-
-
-
-
-
-
-        </div>
-    </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_display_user_info_field">
-    <div class="card">
-        <div class="card-header" id="headingconfig_display_user_info_field">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_display_user_info_field"
-                        aria-expanded="" aria-controls="config_display_user_info_field" onclick="setAnchor('#config_display_user_info_field')"><span class="property-name">display_user_info_field</span></button>
-            </h2>
-        </div>
-
-        <div id="config_display_user_info_field"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_display_user_info_field"
-             data-parent="#accordionconfig_display_user_info_field">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_display_user_info_field" onclick="anchorLink('config_display_user_info_field')">display_user_info_field</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>User info field to display instead of username</p>
-</span>
-
-
-
-
-
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="accordion" id="accordionconfig_auth_required">
-    <div class="card">
-        <div class="card-header" id="headingconfig_auth_required">
-            <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_auth_required"
-                        aria-expanded="" aria-controls="config_auth_required" onclick="setAnchor('#config_auth_required')"><span class="property-name">auth_required</span></button>
-            </h2>
-        </div>
-
-        <div id="config_auth_required"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_auth_required"
-             data-parent="#accordionconfig_auth_required">
-            <div class="card-body pl-5">
-
-    <div class="breadcrumbs">root
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config" onclick="anchorLink('config')">config</a>
-        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path
-                fill-rule="evenodd"
-                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
-            />
-        </svg>
-    <a href="#config_auth_required" onclick="anchorLink('config_auth_required')">auth_required</a></div><span class="badge badge-dark value-type">Type: boolean</span><br/>
-<span class="description"><p>Whether to enforce authentication before processing requests. Default: false</p>
 </span>
 
 
@@ -1506,7 +534,7 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_public_paths" onclick="anchorLink('config_public_paths')">public_paths</a></div><span class="badge badge-dark value-type">Type: array of string</span><br/>
+    <a href="#config_public_paths" onclick="anchorLink('config_public_paths')">public_paths</a></div><span class="badge badge-dark value-type">Type: array of string</span> <span class="badge badge-success default-value">Default: []</span><br/>
 <span class="description"><p>Optional: List of paths that will be accessible without a JWT identity, if auth_required is set.</p>
 </span>
 
@@ -1554,18 +582,18 @@
         </div>
     </div>
 </div>
-<div class="accordion" id="accordionconfig_extra_csp_directives">
+<div class="accordion" id="accordionconfig_qwc_config_schema">
     <div class="card">
-        <div class="card-header" id="headingconfig_extra_csp_directives">
+        <div class="card-header" id="headingconfig_qwc_config_schema">
             <h2 class="mb-0">
-                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_extra_csp_directives"
-                        aria-expanded="" aria-controls="config_extra_csp_directives" onclick="setAnchor('#config_extra_csp_directives')"><span class="property-name">extra_csp_directives</span></button>
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_qwc_config_schema"
+                        aria-expanded="" aria-controls="config_qwc_config_schema" onclick="setAnchor('#config_qwc_config_schema')"><span class="property-name">qwc_config_schema</span></button>
             </h2>
         </div>
 
-        <div id="config_extra_csp_directives"
-             class="collapse property-definition-div" aria-labelledby="headingconfig_extra_csp_directives"
-             data-parent="#accordionconfig_extra_csp_directives">
+        <div id="config_qwc_config_schema"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_qwc_config_schema"
+             data-parent="#accordionconfig_qwc_config_schema">
             <div class="card-body pl-5">
 
     <div class="breadcrumbs">root
@@ -1582,8 +610,816 @@
                 d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
             />
         </svg>
-    <a href="#config_extra_csp_directives" onclick="anchorLink('config_extra_csp_directives')">extra_csp_directives</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>Extra Content-Security-Policy header directives</p>
+    <a href="#config_qwc_config_schema" onclick="anchorLink('config_qwc_config_schema')">qwc_config_schema</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "qwc_config"</span><br/>
+<span class="description"><p>The name of the DB schema which stores the qwc config.</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_qwc2_path">
+    <div class="card">
+        <div class="card-header" id="headingconfig_qwc2_path">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_qwc2_path"
+                        aria-expanded="" aria-controls="config_qwc2_path" onclick="setAnchor('#config_qwc2_path')"><span class="property-name">qwc2_path</span> <span class="badge badge-warning required-property">Required</span></button>
+            </h2>
+        </div>
+
+        <div id="config_qwc2_path"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_qwc2_path"
+             data-parent="#accordionconfig_qwc2_path">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_qwc2_path" onclick="anchorLink('config_qwc2_path')">qwc2_path</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "/qwc2"</span><br/>
+<span class="description"><p>Path to QWC viewer files.</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_redirect_restricted_themes_to_auth">
+    <div class="card">
+        <div class="card-header" id="headingconfig_redirect_restricted_themes_to_auth">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_redirect_restricted_themes_to_auth"
+                        aria-expanded="" aria-controls="config_redirect_restricted_themes_to_auth" onclick="setAnchor('#config_redirect_restricted_themes_to_auth')"><span class="property-name">redirect_restricted_themes_to_auth</span></button>
+            </h2>
+        </div>
+
+        <div id="config_redirect_restricted_themes_to_auth"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_redirect_restricted_themes_to_auth"
+             data-parent="#accordionconfig_redirect_restricted_themes_to_auth">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_redirect_restricted_themes_to_auth" onclick="anchorLink('config_redirect_restricted_themes_to_auth')">redirect_restricted_themes_to_auth</a></div><span class="badge badge-dark value-type">Type: boolean</span> <span class="badge badge-success default-value">Default: false</span><br/>
+<span class="description"><p>Whether to redirect to login on auth service if requesting a restricted theme in URL params</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_redirect_to_auth_if_no_permitted_themes">
+    <div class="card">
+        <div class="card-header" id="headingconfig_redirect_to_auth_if_no_permitted_themes">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_redirect_to_auth_if_no_permitted_themes"
+                        aria-expanded="" aria-controls="config_redirect_to_auth_if_no_permitted_themes" onclick="setAnchor('#config_redirect_to_auth_if_no_permitted_themes')"><span class="property-name">redirect_to_auth_if_no_permitted_themes</span></button>
+            </h2>
+        </div>
+
+        <div id="config_redirect_to_auth_if_no_permitted_themes"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_redirect_to_auth_if_no_permitted_themes"
+             data-parent="#accordionconfig_redirect_to_auth_if_no_permitted_themes">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_redirect_to_auth_if_no_permitted_themes" onclick="anchorLink('config_redirect_to_auth_if_no_permitted_themes')">redirect_to_auth_if_no_permitted_themes</a></div><span class="badge badge-dark value-type">Type: boolean</span> <span class="badge badge-success default-value">Default: false</span><br/>
+<span class="description"><p>Whether to redirect to login on auth service if no themes are permitted</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_show_restricted_themes">
+    <div class="card">
+        <div class="card-header" id="headingconfig_show_restricted_themes">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_show_restricted_themes"
+                        aria-expanded="" aria-controls="config_show_restricted_themes" onclick="setAnchor('#config_show_restricted_themes')"><span class="property-name">show_restricted_themes</span></button>
+            </h2>
+        </div>
+
+        <div id="config_show_restricted_themes"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_show_restricted_themes"
+             data-parent="#accordionconfig_show_restricted_themes">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_show_restricted_themes" onclick="anchorLink('config_show_restricted_themes')">show_restricted_themes</a></div><span class="badge badge-dark value-type">Type: boolean</span> <span class="badge badge-success default-value">Default: false</span><br/>
+<span class="description"><p>Whether to insert placeholder items for restricted themes in themes.json</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_show_restricted_themes_whitelist">
+    <div class="card">
+        <div class="card-header" id="headingconfig_show_restricted_themes_whitelist">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_show_restricted_themes_whitelist"
+                        aria-expanded="" aria-controls="config_show_restricted_themes_whitelist" onclick="setAnchor('#config_show_restricted_themes_whitelist')"><span class="property-name">show_restricted_themes_whitelist</span></button>
+            </h2>
+        </div>
+
+        <div id="config_show_restricted_themes_whitelist"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_show_restricted_themes_whitelist"
+             data-parent="#accordionconfig_show_restricted_themes_whitelist">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_show_restricted_themes_whitelist" onclick="anchorLink('config_show_restricted_themes_whitelist')">show_restricted_themes_whitelist</a></div><span class="badge badge-dark value-type">Type: array of string</span> <span class="badge badge-success default-value">Default: []</span><br/>
+<span class="description"><p>Whitelist of restricted theme names to include in themes.json. If empty, all restricted themes are shown.</p>
+</span>
+
+
+
+
+
+         <span class="badge badge-info no-additional">No Additional Items</span><h4>Each item of this array must be:</h4>
+    <div class="card">
+        <div class="card-body items-definition" id="config_show_restricted_themes_whitelist_items">
+
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_show_restricted_themes_whitelist" onclick="anchorLink('config_show_restricted_themes_whitelist')">show_restricted_themes_whitelist</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_show_restricted_themes_whitelist_items" onclick="anchorLink('config_show_restricted_themes_whitelist_items')">show_restricted_themes_whitelist items</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
+
+
+
+
+
+
+
+        </div>
+    </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_user_info_fields">
+    <div class="card">
+        <div class="card-header" id="headingconfig_user_info_fields">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_user_info_fields"
+                        aria-expanded="" aria-controls="config_user_info_fields" onclick="setAnchor('#config_user_info_fields')"><span class="property-name">user_info_fields</span></button>
+            </h2>
+        </div>
+
+        <div id="config_user_info_fields"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_user_info_fields"
+             data-parent="#accordionconfig_user_info_fields">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_user_info_fields" onclick="anchorLink('config_user_info_fields')">user_info_fields</a></div><span class="badge badge-dark value-type">Type: array of string</span> <span class="badge badge-success default-value">Default: []</span><br/>
+<span class="description"><p>List of user info fields to read from DB (if db_url is set) or from JWT identity</p>
+</span>
+
+
+
+
+
+         <span class="badge badge-info no-additional">No Additional Items</span><h4>Each item of this array must be:</h4>
+    <div class="card">
+        <div class="card-body items-definition" id="config_user_info_fields_items">
+
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_user_info_fields" onclick="anchorLink('config_user_info_fields')">user_info_fields</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_user_info_fields_items" onclick="anchorLink('config_user_info_fields_items')">user_info_fields items</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
+
+
+
+
+
+
+
+        </div>
+    </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_auth_service_url">
+    <div class="card">
+        <div class="card-header" id="headingconfig_auth_service_url">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_auth_service_url"
+                        aria-expanded="" aria-controls="config_auth_service_url" onclick="setAnchor('#config_auth_service_url')"><span class="property-name">auth_service_url</span></button>
+            </h2>
+        </div>
+
+        <div id="config_auth_service_url"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_auth_service_url"
+             data-parent="#accordionconfig_auth_service_url">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_auth_service_url" onclick="anchorLink('config_auth_service_url')">auth_service_url</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "/auth/"</span><br/>
+<span class="description"><p>QWC Auth Service URL.</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_info_service_url">
+    <div class="card">
+        <div class="card-header" id="headingconfig_info_service_url">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_info_service_url"
+                        aria-expanded="" aria-controls="config_info_service_url" onclick="setAnchor('#config_info_service_url')"><span class="property-name">info_service_url</span></button>
+            </h2>
+        </div>
+
+        <div id="config_info_service_url"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_info_service_url"
+             data-parent="#accordionconfig_info_service_url">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_info_service_url" onclick="anchorLink('config_info_service_url')">info_service_url</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>QWC FeatureInfo Service URL. If empty, defaults to <code>ogc_service_url</code>.</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_legend_service_url">
+    <div class="card">
+        <div class="card-header" id="headingconfig_legend_service_url">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_legend_service_url"
+                        aria-expanded="" aria-controls="config_legend_service_url" onclick="setAnchor('#config_legend_service_url')"><span class="property-name">legend_service_url</span></button>
+            </h2>
+        </div>
+
+        <div id="config_legend_service_url"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_legend_service_url"
+             data-parent="#accordionconfig_legend_service_url">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_legend_service_url" onclick="anchorLink('config_legend_service_url')">legend_service_url</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>QWC Legend Service URL. If empty, defaults to <code>ogc_service_url</code>.</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_ogc_service_url">
+    <div class="card">
+        <div class="card-header" id="headingconfig_ogc_service_url">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_ogc_service_url"
+                        aria-expanded="" aria-controls="config_ogc_service_url" onclick="setAnchor('#config_ogc_service_url')"><span class="property-name">ogc_service_url</span> <span class="badge badge-warning required-property">Required</span></button>
+            </h2>
+        </div>
+
+        <div id="config_ogc_service_url"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_ogc_service_url"
+             data-parent="#accordionconfig_ogc_service_url">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_ogc_service_url" onclick="anchorLink('config_ogc_service_url')">ogc_service_url</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: "/ows/"</span><br/>
+<span class="description"><p>QWC OGC Service URL</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_print_service_url">
+    <div class="card">
+        <div class="card-header" id="headingconfig_print_service_url">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_print_service_url"
+                        aria-expanded="" aria-controls="config_print_service_url" onclick="setAnchor('#config_print_service_url')"><span class="property-name">print_service_url</span></button>
+            </h2>
+        </div>
+
+        <div id="config_print_service_url"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_print_service_url"
+             data-parent="#accordionconfig_print_service_url">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_print_service_url" onclick="anchorLink('config_print_service_url')">print_service_url</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>QWC Print Service URL. If empty, defaults to <code>ogc_service_url</code>.</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_data_service_url">
+    <div class="card">
+        <div class="card-header" id="headingconfig_data_service_url">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_data_service_url"
+                        aria-expanded="" aria-controls="config_data_service_url" onclick="setAnchor('#config_data_service_url')"><span class="property-name">data_service_url</span></button>
+            </h2>
+        </div>
+
+        <div id="config_data_service_url"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_data_service_url"
+             data-parent="#accordionconfig_data_service_url">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_data_service_url" onclick="anchorLink('config_data_service_url')">data_service_url</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>QWC Data Service URL, overrides <code>config.json</code> value if set.</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_document_service_url">
+    <div class="card">
+        <div class="card-header" id="headingconfig_document_service_url">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_document_service_url"
+                        aria-expanded="" aria-controls="config_document_service_url" onclick="setAnchor('#config_document_service_url')"><span class="property-name">document_service_url</span></button>
+            </h2>
+        </div>
+
+        <div id="config_document_service_url"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_document_service_url"
+             data-parent="#accordionconfig_document_service_url">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_document_service_url" onclick="anchorLink('config_document_service_url')">document_service_url</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>Document Service URL, overrides <code>config.json</code> value if set.</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_elevation_service_url">
+    <div class="card">
+        <div class="card-header" id="headingconfig_elevation_service_url">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_elevation_service_url"
+                        aria-expanded="" aria-controls="config_elevation_service_url" onclick="setAnchor('#config_elevation_service_url')"><span class="property-name">elevation_service_url</span></button>
+            </h2>
+        </div>
+
+        <div id="config_elevation_service_url"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_elevation_service_url"
+             data-parent="#accordionconfig_elevation_service_url">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_elevation_service_url" onclick="anchorLink('config_elevation_service_url')">elevation_service_url</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>QWC Elevation Service URL, overrides <code>config.json</code> value if set.</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_mapinfo_service_url">
+    <div class="card">
+        <div class="card-header" id="headingconfig_mapinfo_service_url">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_mapinfo_service_url"
+                        aria-expanded="" aria-controls="config_mapinfo_service_url" onclick="setAnchor('#config_mapinfo_service_url')"><span class="property-name">mapinfo_service_url</span></button>
+            </h2>
+        </div>
+
+        <div id="config_mapinfo_service_url"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_mapinfo_service_url"
+             data-parent="#accordionconfig_mapinfo_service_url">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_mapinfo_service_url" onclick="anchorLink('config_mapinfo_service_url')">mapinfo_service_url</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>MapInfo Service URL, overrides <code>config.json</code> value if set.</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_permalink_service_url">
+    <div class="card">
+        <div class="card-header" id="headingconfig_permalink_service_url">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_permalink_service_url"
+                        aria-expanded="" aria-controls="config_permalink_service_url" onclick="setAnchor('#config_permalink_service_url')"><span class="property-name">permalink_service_url</span></button>
+            </h2>
+        </div>
+
+        <div id="config_permalink_service_url"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_permalink_service_url"
+             data-parent="#accordionconfig_permalink_service_url">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_permalink_service_url" onclick="anchorLink('config_permalink_service_url')">permalink_service_url</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>QWC Permalink Service URL, overrides <code>config.json</code> value if set.</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_search_data_service_url">
+    <div class="card">
+        <div class="card-header" id="headingconfig_search_data_service_url">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_search_data_service_url"
+                        aria-expanded="" aria-controls="config_search_data_service_url" onclick="setAnchor('#config_search_data_service_url')"><span class="property-name">search_data_service_url</span></button>
+            </h2>
+        </div>
+
+        <div id="config_search_data_service_url"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_search_data_service_url"
+             data-parent="#accordionconfig_search_data_service_url">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_search_data_service_url" onclick="anchorLink('config_search_data_service_url')">search_data_service_url</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>QWC Search Result Service URL, overrides <code>config.json</code> value if set.</p>
+</span>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="accordion" id="accordionconfig_search_service_url">
+    <div class="card">
+        <div class="card-header" id="headingconfig_search_service_url">
+            <h2 class="mb-0">
+                <button class="btn btn-link property-name-button" type="button" data-toggle="collapse" data-target="#config_search_service_url"
+                        aria-expanded="" aria-controls="config_search_service_url" onclick="setAnchor('#config_search_service_url')"><span class="property-name">search_service_url</span></button>
+            </h2>
+        </div>
+
+        <div id="config_search_service_url"
+             class="collapse property-definition-div" aria-labelledby="headingconfig_search_service_url"
+             data-parent="#accordionconfig_search_service_url">
+            <div class="card-body pl-5">
+
+    <div class="breadcrumbs">root
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config" onclick="anchorLink('config')">config</a>
+        <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-arrow-right-short" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+                fill-rule="evenodd"
+                d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"
+            />
+        </svg>
+    <a href="#config_search_service_url" onclick="anchorLink('config_search_service_url')">search_service_url</a></div><span class="badge badge-dark value-type">Type: string</span> <span class="badge badge-success default-value">Default: null</span><br/>
+<span class="description"><p>QWC Search Service URL, overrides <code>config.json</code> value if set.</p>
 </span>
 
 
@@ -1900,7 +1736,7 @@
 </div>
 
     <footer>
-        <p class="generated-by-footer">Generated using <a href="https://github.com/coveooss/json-schema-for-humans">json-schema-for-humans</a> on 2026-11-16 at 08:23:45 +0000</p>
+        <p class="generated-by-footer">Generated using <a href="https://github.com/coveooss/json-schema-for-humans">json-schema-for-humans</a> on 2026-12-07 at 09:56:50 +0000</p>
     </footer></body>
 <p></html></p>
               

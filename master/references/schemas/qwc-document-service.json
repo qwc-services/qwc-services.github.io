@@ -22,51 +22,54 @@
       "properties": {
         "basic_auth_login_url": {
           "description": "Login verification URL for requests with basic auth. Example: http://qwc-auth-service:9090/verify_login",
+          "default": [],
           "type": "array",
           "items": {
             "type": "string"
           }
         },
-        "report_dir": {
-          "description": "Directory which contains reports.",
-          "type": "string",
-          "default": "/reports"
+        "locale": {
+          "description": "The JVM locale, as a `<lang>_<COUNTRY>` string.",
+          "default": "en_US",
+          "type": "string"
         },
         "permit_subreports": {
           "description": "Whether to automatically permit subreports included from a permitted parent report",
-          "type": "boolean",
-          "default": false
+          "default": false,
+          "type": "boolean"
         },
-        "locale": {
-          "description": "The JVM locale, as a `<lang>_<COUNTRY>` string.",
-          "type": "string",
-          "default": "en_US"
+        "report_dir": {
+          "description": "Directory which contains reports.",
+          "default": "/reports/",
+          "type": "string"
         },
         "virtualizer": {
           "title": "JRSwapFileVirtualizer",
+          "default": {},
           "description": "If configuration is set, a JRSwapFileVirtualizer is used for report generation.",
           "type": "object",
           "properties": {
             "swapfile_blocksize": {
               "description": "The size of the blocks allocated by the swap file.",
-              "type": "integer",
-              "default": 4096
+              "default": 4096,
+              "type": "integer"
             },
             "swapfile_mingrowcount": {
               "description": "The minimum number of blocks by which the swap file grows when full.",
-              "type": "integer",
-              "default": 100
+              "default": 100,
+              "type": "integer"
             },
             "virtualizer_maxsize": {
               "description": "The maximum size (in JRVirtualizable objects) of the paged in cache.",
-              "type": "integer",
-              "default": 5
+              "default": 5,
+              "type": "integer"
             }
-          }
+          },
+          "additionalProperties": false
         }
       },
-      "required": [
-      ]
+      "required": [],
+      "additionalProperties": false
     },
     "resources": {
       "title": "Resources",

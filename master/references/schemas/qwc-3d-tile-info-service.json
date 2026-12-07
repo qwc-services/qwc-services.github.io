@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://raw.githubusercontent.com/qwc-services/qwc-3d-tile-info-service/master/schemas/qwc-3d-tile-info-service.json",
-  "title": "QWC Mapinfo Service",
+  "title": "QWC 3D Tile Service",
   "type": "object",
   "properties": {
     "$schema": {
@@ -21,8 +21,9 @@
       "type": "object",
       "properties": {
         "info_datasets": {
-          "type": "object",
           "description": "A dictionary of dataset configurations, keyed by dataset name.",
+          "default": {},
+          "type": "object",
           "additionalProperties": {
             "type": "object",
             "description": "Dataset configuration.",
@@ -77,10 +78,12 @@
                   }
                 }
               }
-            }
+            },
+            "additionalProperties": false
           }
         }
-      }
+      },
+      "additionalProperties": false
     }
   },
   "required": [

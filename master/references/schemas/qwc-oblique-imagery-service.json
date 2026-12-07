@@ -21,20 +21,24 @@
       "type": "object",
       "properties": {
         "dataset_basedir": {
-          "description": "Dataset base directory. Default: `/images`",
+          "description": "Dataset base directory.",
+          "default": "/images",
           "type": "string"
         },
         "tile_size": {
-          "description": "Tile size of the returned image tiles. Default: `256`",
+          "description": "Tile size of the returned image tiles.",
+          "default": 256,
           "type": "number"
         },
         "margin": {
-          "description": "Margin, added to the maximum dataset extent. Default: `500`",
+          "description": "Margin, added to the maximum dataset extent.",
+          "default": 500,
           "type": "number"
         }
       },
       "required": [
-      ]
+      ],
+      "additionalProperties": false
     },
     "resources": {
       "title": "Resources",
