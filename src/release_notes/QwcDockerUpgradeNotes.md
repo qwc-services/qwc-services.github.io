@@ -1,3 +1,22 @@
+Schema validation changes
+------------------------
+
+As of the `v2026.12.06` mass image update, QWC Services now offer endpoints to validate service configurations via `/validate_config`.  The QWC ConfigGenerator will attempt to discover available config validation endpoints by scanning the network for all `qwc-service` network aliases. To this end, you can specify the `qwc-service` alias for each relevant container in your `docker-compose.yml`, i.e.:
+```yml
+  qwc-ogc-service:
+    image: ...
+    networks:
+      default:
+        aliases:
+          - qwc-service
+  ...
+```
+If you are using a custom docker network, change `default` with the name of your network.
+
+The advantage of using the service validation endpoints, instead of the schemas bundled in the `qwc-config-generator` images, is that the schemas will always match the actually running QWC service (relevant i.e. if you mix lts images with master branch images), and the service validation endpoints will also honour the config values set as environment variables in the container environment.
+
+The bundled schemas in `qwc-config-generator` remain available as a fallback.
+
 QWC QGIS Server plugin changes
 ------------------------
 
