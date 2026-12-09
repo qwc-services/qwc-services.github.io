@@ -328,6 +328,117 @@ ALTER TABLE qwc_config.user_infos ADD COLUMN first_name character varying NOT NU
 </code></pre>
 <h3 id="plugins">Plugins<a class="headerlink" href="#plugins" title="Permanent link">&para;</a></h3>
 <p>The admin gui is extendable through plugins, which reside in the <code>plugins</code> folder. To enable them, list them in <code>plugins</code> in the admin gui configuration. See the JSON schema for details, and for configuration parameters which may be required by plugins shipped by default with <code>qwc-admin-gui</code>.</p>
+<h4 id="themes-plugin">Themes plugin<a class="headerlink" href="#themes-plugin" title="Permanent link">&para;</a></h4>
+<p>The <code>themes</code> plugin adds the Themes page, which edits the theme definitions of <code>themesConfig.json</code> in a form instead of the JSON file.</p>
+<h5 id="setup">Setup<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h5>
+<p>Enable the plugin in the <code>config</code> block of the <code>adminGui</code> service in <code>tenantConfig.json</code>. A sample configuration is as follows:</p>
+<pre><code class="language-json">&quot;plugins&quot;: [&quot;themes&quot;],
+&quot;input_config_path&quot;: &quot;/srv/qwc_service/config-in&quot;,
+&quot;qwc2_path&quot;: &quot;/qwc2&quot;,
+&quot;qgs_resources_path&quot;: &quot;/qgs-resources&quot;,
+&quot;info_templates_path&quot;: &quot;/info_templates&quot;,
+&quot;ows_prefix&quot;: &quot;/ows&quot;,
+&quot;default_qgis_server_url&quot;: &quot;http://qwc-qgis-server/ows/&quot;
+</code></pre>
+<p>Mount the directories these paths point to in the <code>qwc-admin-gui</code> container, for example:</p>
+<pre><code class="language-yaml">- ./volumes/config-in:/srv/qwc_service/config-in:rw
+- ./volumes/qwc2:/qwc2
+- ./volumes/qgs-resources:/qgs-resources
+- ./volumes/info-templates:/info_templates
+</code></pre>
+<p>The theme form schemas are downloaded into <code>JSON_SCHEMAS_PATH</code> when the image is built, from the URLs in <code>src/schema-versions.json</code> (qwc2 <code>master</code>). A schema file missing at runtime is downloaded again. To use other schema files, mount a directory holding them at <code>JSON_SCHEMAS_PATH</code>.</p>
+<h5 id="form-layout">Form layout<a class="headerlink" href="#form-layout" title="Permanent link">&para;</a></h5>
+<p><img alt="Theme form" src="https://raw.githubusercontent.com/qwc-services/qwc-admin-gui/master/docs/images/theme-form-sections.png" /></p>
+<p>The form is generated from the <a href="https://github.com/qgis/qwc2/tree/master/schemas">qwc2 theme schemas</a>, which also produce the theme definition table of the <a href="https://qwc-services.github.io/master/configuration/ThemesConfiguration/#manual-theme-configuration">manual theme configuration</a>. It covers every setting these schemas define:</p>
+<ul>
+<li>The general settings come first: WMS URL, title, description, thumbnail, default theme and disabled.</li>
+<li>The other settings are grouped in collapsible sections: Map (expanded), WMS, Background layers, Search options, Interface options, Print options, Filters, 3D and Advanced.</li>
+<li>Required settings are marked with <code>*</code>. Each field shows the description from the schema, followed by the viewer default where there is one.</li>
+<li>A setting added to the qwc2 schemas shows up below the general settings once the Docker image is rebuilt.</li>
+<li>Titles and descriptions follow the Admin GUI language (<code>DEFAULT_LOCALE</code>). English and French are complete, other languages show English where a translation is missing.</li>
+</ul>
+<h5 id="choices">Choices<a class="headerlink" href="#choices" title="Permanent link">&para;</a></h5>
+<p>These settings are selected from a list:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td>The QGIS projects below <code>qgs_resources_path</code> and the projects stored in the database</td>
+</tr>
+<tr>
+<td><code>thumbnail</code></td>
+<td>The images in <code>assets/img/mapthumbs</code> of the viewer</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td>The common WMS image formats</td>
+</tr>
+<tr>
+<td><code>mapCrs</code>, <code>defaultDisplayCrs</code>, <code>additionalMouseCrs</code></td>
+<td><code>EPSG:3857</code> and the <code>projections</code> of the viewer <code>config.json</code></td>
+</tr>
+<tr>
+<td>Background layer <code>name</code></td>
+<td>The names of the global <code>backgroundLayers</code> of <code>themesConfig.json</code></td>
+</tr>
+<tr>
+<td>Search provider key</td>
+<td>The provider keys of <code>defaultSearchProviders</code></td>
+</tr>
+</tbody>
+</table>
+<p>A current value missing from its list, for example a background layer removed from the global list, is added to the list and kept on save.</p>
+<h5 id="free-form-settings">Free-form settings<a class="headerlink" href="#free-form-settings" title="Permanent link">&para;</a></h5>
+<p>Settings without a fixed structure are edited as JSON in a code editor, for example the <code>expression</code> and <code>fields</code> of a QGIS search provider, the <code>filter</code> of a predefined filter, <code>config</code>, <code>featureReport</code> and <code>editConfig</code>.</p>
+<p><img alt="Search options" src="https://raw.githubusercontent.com/qwc-services/qwc-admin-gui/master/docs/images/theme-form-search.png" /></p>
+<p>Invalid JSON blocks the save:</p>
+<p><img alt="Invalid JSON" src="https://raw.githubusercontent.com/qwc-services/qwc-admin-gui/master/docs/images/theme-form-invalid-json.png" /></p>
+<p>The <code>Other settings (JSON)</code> panel below the form holds the theme settings the schemas do not define, such as the settings of a custom plugin. They are kept as they are on save, and can be edited or added there. A setting the form defines is rejected in this panel.</p>
+<p><img alt="Other settings" src="https://raw.githubusercontent.com/qwc-services/qwc-admin-gui/master/docs/images/theme-form-other-settings.png" /></p>
+<h5 id="save-rules">Save rules<a class="headerlink" href="#save-rules" title="Permanent link">&para;</a></h5>
+<ul>
+<li>A cleared field is removed from the theme, so the viewer uses its default.</li>
+<li>Removing every entry of <code>searchProviders</code>, <code>backgroundLayers</code> or <code>printScales</code> saves an empty list, which the viewer reads as "none". To restore the defaults (for example <code>defaultSearchProviders</code>), delete the key in <code>themesConfig.json</code>.</li>
+<li>Other lists emptied in the form are removed. Empty values already in the file are kept.</li>
+<li>The settings keep their order and their number spelling (<code>1.0</code> stays <code>1.0</code>).</li>
+<li>The browser validates each field against the schema before sending the form. The server validates the whole theme again. On error, it shows the form again with the edits and the error messages, for example <code>extent: 'bad' is not of type 'array'</code>.</li>
+<li>Creating a theme also creates its <code>map</code> <a href="https://qwc-services.github.io/master/configuration/ResourcesPermissions/#map-permissions">resource</a>, named after the project. Changing the WMS URL of a theme renames it.</li>
+</ul>
+<p>The Admin GUI saves <code>themesConfig.json</code> in <code>input_config_path</code>, or the <code>themesConfig</code> section of <code>tenantConfig.json</code> when the themes are defined inline. It first writes a backup of the file next to it, named for example <code>themesConfig.json-20261104-123600.bak</code>. It writes JSON indented with 2 spaces and escapes non-ASCII characters (<code>é</code> becomes <code>\u00e9</code>), so the first save reformats the whole file. Saving a theme without changes after that leaves the file identical.</p>
+<p>Saving does not publish the changes to the viewer. Press <code>Generate service configuration</code> on the Admin GUI home page to publish them, see <a href="https://qwc-services.github.io/master/configuration/ThemesConfiguration/#generating-theme-configuration">Generating the themes configuration</a>.</p>
+<h5 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Could not save theme configuration.</code></td>
+<td>The container cannot write the file, for example when <code>input_config_path</code> is not writable by the user set with <code>SERVICE_UID</code> / <code>SERVICE_GID</code>. Nothing is saved, and the form is shown again with the edits.</td>
+</tr>
+<tr>
+<td><code>Could not load the theme schema.</code></td>
+<td>A schema file is missing from <code>JSON_SCHEMAS_PATH</code> and its download failed. The Admin GUI log names the file. The Admin GUI retries the download after a minute.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="known-limitations">Known limitations<a class="headerlink" href="#known-limitations" title="Permanent link">&para;</a></h5>
+<ul>
+<li>Fixed-size lists, such as <code>extent</code> or <code>tileSize</code>, are shown as lists of items to add and remove. Their length is checked on save.</li>
+<li>The items of a list repeat the description of the list.</li>
+<li>An optional checkbox cannot be reset to "not set" once saved: delete the key in <code>themesConfig.json</code>.</li>
+<li>Settings nested in a known setting but missing from the schema, such as <code>map3d.dtm.nodata</code>, are kept on save but not shown.</li>
+<li>The server validation messages are in English. The edits are lost if the schema cannot be loaded when saving.</li>
+</ul>
 <h3 id="proxy-to-internal-services">Proxy to internal services<a class="headerlink" href="#proxy-to-internal-services" title="Permanent link">&para;</a></h3>
 <p>The route <code>/proxy?url=&lt;url&gt;</code> serves as a proxy for calling whitelisted internal services. This can be used e.g. to call other internal services from custom pages in the Admin GUI, without having to expose those services externally.</p>
 <p>Set <code>proxy_url_whitelist</code> to a list of RegExes for whitelisted URLs (default: <code>[]</code>), e.g.</p>
