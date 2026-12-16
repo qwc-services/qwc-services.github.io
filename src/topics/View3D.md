@@ -86,6 +86,9 @@ Next, to add a 3D View to a theme, add a `map3d` configuration to the desired th
              "colorAttr": "<tile_feature_attr>",
              "alphaAttr": "<tile_feature_attr>",
              "labelAttr": "<tile_feature_attr>",
+             "shadows": <true|false>,
+             "showOutline": <true|false>,
+             "outlineColor": "<css RGB(A) color string>"
         },
         {
              "type": "object3d",
@@ -93,7 +96,8 @@ Next, to add a 3D View to a theme, add a `map3d` configuration to the desired th
              "url": "<url_to_file.gltf>",
              "title": "<title>",
              "visibility": <true|false>,
-             "snap": <true|false>
+             "snap": <true|false>,
+             "shadows": <true|false>
         },
         {
             "type": "group",
@@ -119,7 +123,13 @@ Where:
     - `visibility` controls the initially visibile background layer
     - `overview: true` controls the name of background layer to display in the overview map. If no background layer is marked with `overview: true`, the currently visibile background layer id dipslayed in the overview map.
 
-- `objects` can contain entries of type `tiles3d` (a 3D tiles tileset), `object3d` (a GLTF object) or `group`. The `name` of the entry serves as its unique identifier, and is also used filter the entries by [permissions](#permissions). The `snap` field allows controlling whether the object/tileset should be included in the list of snappable scene objects when drawing. For a `tiles3d` entry, you can also specify:
+- `objects` can contain entries of type `tiles3d` (a 3D tiles tileset), `object3d` (a GLTF object) or `group`.
+
+    - `name`: a unique identifier, also used to filter the entries by [permissions](#permissions).
+    - `snap`: whether the object/tileset should be included in the list of snappable scene objects when drawing, defaults to `true`.
+    - `shadow`: whether the object should cast/receive shadows, defaults to `true`.
+
+- For a `tiles3d` entry, you can also specify:
 
     - `baseColor`: the fallback color for the tile objects, defaults to `white`.
     - `idAttr`: feature properties table attribute which stores the object id, used for styling and passed to `tileInfoServiceUrl` of the `Identify3D` plugin. Default: `id`.
@@ -128,6 +138,8 @@ Where:
     - `colorAttr`: optional, feature properties table attribute which stores the feature color, as a `0xRRGGBB` integer.
     - `alphaAttr`: optional, feature properties table attribute which stores the feature alpha (transparency), as an integer between `0` and `255`.
     - `labelAttr`: optional, feature properties table attribute which stores the feature label, displayed above the geometry.
+    - `showOutline`: whether the object outlines should be painted (the tileset must contain outlines encoded with the `CESIUM_primitive_outline ` extension).
+    - `outlineColor`: the color ouf the outlines, defaults to `black`.
 
 You can control whether a theme is loaded by default in 2D, 3D or splitscreen 2D/3D view via `startupView` in the [theme item configuration](../configuration/ThemesConfiguration.md#manual-theme-configuration).
 
