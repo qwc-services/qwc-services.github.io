@@ -180,7 +180,7 @@
 </table>
 <p>Specifically, the <code>latest</code> and <code>latest-lts</code> images use the latest available Python dependencies which are compatible with the version constraints declared in <code>pyproject.toml</code>, ignoring the pinned versions in <code>uv.lock</code>. These images are built automatically and the dependency set is generally not human-tested.</p>
 <p>On the other hand, the <code>vYYYY.MM.DD</code> and <code>vYYYY.z-lts</code> images respect the pinned Python dependency version in <code>uv.lock</code>, and this dependency set is generally human tested.</p>
-<p>The <a href="https://github.com/qwc-services/qwc-uwsgi-base/">UWSG base images</a>, which serves as a base image for most QWC services, are also rebuilt on weekly basis (each Wednesday), pulling in the latest OS packages of the OS version declared in the respective Dockerfiles of the <code>alpine</code> and <code>ubuntu</code> images.</p>
+<p>The <a href="https://github.com/qwc-services/qwc-uwsgi-base/">UWSGI base images</a>, which serves as a base image for most QWC services, are also rebuilt on weekly basis (each Wednesday), pulling in the latest OS packages of the OS version declared in the respective Dockerfiles of the <code>alpine</code> and <code>ubuntu</code> images.</p>
 <p>Finally, the <code>qwc-qgis-server</code> image is also rebuilt on a weekly basis, each Thursday.</p>
 <p>This means that, users are given the following possibilities regarding update policy:</p>
 <ul>
