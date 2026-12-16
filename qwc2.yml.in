@@ -28,6 +28,7 @@ nav:
             - Authentication: topics/authentication.md
             - Interfacing with applications: topics/Interfacing.md
             - Multi-tenancy: topics/MultiTenancy.md
+        - Docker images & Security: ImagesSecurity.md
         - References: references/index.md
         - Version history:
             - ChangeLog: release_notes/ChangeLog.md
