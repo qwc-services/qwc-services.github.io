@@ -96,7 +96,15 @@ You can specify the global settings separately for `mobile` and `desktop` by set
   "<prop>": "<value>", // This property applies for both mobile and desktop
    ...
   "mobile": {
-    "<prop>: "<value>", // This property applies only for mobile
+    "<prop>: "<value>", // This property applies only for phones and tablets
+    ...
+  },
+  "phone": {
+    "<prop>: "<value>", // This property applies only for phones
+    ...
+  },
+  "tablet": {
+    "<prop>: "<value>", // This property applies only for tablets
     ...
   },
   "desktop": {
@@ -129,10 +137,16 @@ The plugin configuration is entered as follows:
 "plugins": {
   "common": [{<PluginConfig>}, ...],
   "mobile": [{<PluginConfig>}, ...],
+  "phone": [{<PluginConfig>}, ...],
+  "tablet": [{<PluginConfig>}, ...],
   "desktop": [{<PluginConfig>}, ...]
 }
 ```
-The final `mobile` and `desktop` configurations will be computed by merging the `common` configuration with the respective specific configuration. Each `<PluginConfig>` block is of the format
+The final `phone`, `tablet` and `desktop` configurations will be computed by merging the `common` configuration with the respective specific configuration:
+- The final `desktop` section will inherit the configuration defined in the `common` section.
+- The final `phone` and `tablet` sections will inherit the configurations defined in the `common` section as well as the `mobile` section.
+
+Each `<PluginConfig>` block is of the format
 
 | Setting                                         | Description                                                                         |
 |-------------------------------------------------|-------------------------------------------------------------------------------------|
@@ -157,6 +171,14 @@ Any plugin configuration option can be overridden per theme in the theme item `c
     "plugins: {...}, // Plugin config props applied only for mobile
     ...
   },
+  "phone": {
+    "plugins: {...}, // Plugin config props applied applied for phone/tablet
+    ...
+  },
+  "tablet": {
+    "plugins: {...}, // Plugin config props applied only for tablets
+    ...
+  },
   "desktop": {
     "plugins: {...}, // Plugin config props applied only for desktop
     ...
@@ -167,7 +189,7 @@ Any plugin configuration option can be overridden per theme in the theme item `c
 In general, the procedure for enabling a plugin is:
 
 * Make sure the plugin is compiled into the application (see [Build-time configuration](#build-time configuration)).
-* In the `plugins` section of `config.json`, below `common` (or `mobile` and/or `desktop`), add an entry
+* In the `plugins` section of `config.json`, below `common` (or any one of `mobile`, `phone`, `tablet` or `desktop`), add an entry
     ```json
     {
         "name": "<Plugin name>",
