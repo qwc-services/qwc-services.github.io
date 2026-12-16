@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
-    <title>Viewer - QWC - 2026.12.06</title>
+    <title>Viewer - QWC - 2026.12.16</title>
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css" />
@@ -33,7 +33,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href="../.." class="icon icon-home"> QWC - 2026.12.06
+          <a href="../.." class="icon icon-home"> QWC - 2026.12.16
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" title="Type search term here" />
@@ -168,7 +168,7 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../..">QWC - 2026.12.06</a>
+          <a href="../..">QWC - 2026.12.16</a>
         
       </nav>
       <div class="wy-nav-content">
@@ -430,7 +430,15 @@ All settings are optional, with fallback to the default values as documented.</p
   &quot;&lt;prop&gt;&quot;: &quot;&lt;value&gt;&quot;, // This property applies for both mobile and desktop
    ...
   &quot;mobile&quot;: {
-    &quot;&lt;prop&gt;: &quot;&lt;value&gt;&quot;, // This property applies only for mobile
+    &quot;&lt;prop&gt;: &quot;&lt;value&gt;&quot;, // This property applies only for phones and tablets
+    ...
+  },
+  &quot;phone&quot;: {
+    &quot;&lt;prop&gt;: &quot;&lt;value&gt;&quot;, // This property applies only for phones
+    ...
+  },
+  &quot;tablet&quot;: {
+    &quot;&lt;prop&gt;: &quot;&lt;value&gt;&quot;, // This property applies only for tablets
     ...
   },
   &quot;desktop&quot;: {
@@ -485,10 +493,15 @@ All settings are optional, with fallback to the default values as documented.</p
 <pre><code class="language-json">&quot;plugins&quot;: {
   &quot;common&quot;: [{&lt;PluginConfig&gt;}, ...],
   &quot;mobile&quot;: [{&lt;PluginConfig&gt;}, ...],
+  &quot;phone&quot;: [{&lt;PluginConfig&gt;}, ...],
+  &quot;tablet&quot;: [{&lt;PluginConfig&gt;}, ...],
   &quot;desktop&quot;: [{&lt;PluginConfig&gt;}, ...]
 }
 </code></pre>
-<p>The final <code>mobile</code> and <code>desktop</code> configurations will be computed by merging the <code>common</code> configuration with the respective specific configuration. Each <code>&lt;PluginConfig&gt;</code> block is of the format</p>
+<p>The final <code>phone</code>, <code>tablet</code> and <code>desktop</code> configurations will be computed by merging the <code>common</code> configuration with the respective specific configuration:
+- The final <code>desktop</code> section will inherit the configuration defined in the <code>common</code> section.
+- The final <code>phone</code> and <code>tablet</code> sections will inherit the configurations defined in the <code>common</code> section as well as the <code>mobile</code> section.</p>
+<p>Each <code>&lt;PluginConfig&gt;</code> block is of the format</p>
 <table>
 <thead>
 <tr>
@@ -532,6 +545,14 @@ All settings are optional, with fallback to the default values as documented.</p
     &quot;plugins: {...}, // Plugin config props applied only for mobile
     ...
   },
+  &quot;phone&quot;: {
+    &quot;plugins: {...}, // Plugin config props applied applied for phone/tablet
+    ...
+  },
+  &quot;tablet&quot;: {
+    &quot;plugins: {...}, // Plugin config props applied only for tablets
+    ...
+  },
   &quot;desktop&quot;: {
     &quot;plugins: {...}, // Plugin config props applied only for desktop
     ...
@@ -541,7 +562,7 @@ All settings are optional, with fallback to the default values as documented.</p
 <p>In general, the procedure for enabling a plugin is:</p>
 <ul>
 <li>Make sure the plugin is compiled into the application (see <a href="#build-time configuration">Build-time configuration</a>).</li>
-<li>In the <code>plugins</code> section of <code>config.json</code>, below <code>common</code> (or <code>mobile</code> and/or <code>desktop</code>), add an entry
+<li>In the <code>plugins</code> section of <code>config.json</code>, below <code>common</code> (or any one of <code>mobile</code>, <code>phone</code>, <code>tablet</code> or <code>desktop</code>), add an entry
     <code>json
     {
         "name": "&lt;Plugin name&gt;",

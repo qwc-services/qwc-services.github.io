@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
-    <title>Qwc2 plugins - QWC - 2026.12.06</title>
+    <title>Qwc2 plugins - QWC - 2026.12.16</title>
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css" />
@@ -33,7 +33,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href="../.." class="icon icon-home"> QWC - 2026.12.06
+          <a href="../.." class="icon icon-home"> QWC - 2026.12.16
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" title="Type search term here" />
@@ -124,7 +124,7 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../..">QWC - 2026.12.06</a>
+          <a href="../..">QWC - 2026.12.16</a>
         
       </nav>
       <div class="wy-nav-content">
@@ -427,7 +427,7 @@ returns <code>false</code> to hide the exporter for these results. It can only n
 <ul>
 <li><code>name</code>: The identifier</li>
 </ul>
-<p><strong>addExternalLayer(resource,optionsOrBeforeLayerName,sublayers)</strong></p>
+<p><strong>addExternalLayer(resource,options)</strong></p>
 <p>Convenience method for adding an external layer.</p>
 <ul>
 <li><code>resource</code>: An external resource of the form <code>wms:&lt;service_url&gt;#&lt;layername&gt;</code> or <code>wmts:&lt;capabilities_url&gt;#&lt;layername&gt;</code>.</li>
@@ -513,7 +513,7 @@ returns <code>false</code> to hide the exporter for these results. It can only n
 <td>showColumnFilters</td>
 <td><code>bool</code></td>
 <td>Whether to show column filter fields.</td>
-<td><code>undefined</code></td>
+<td><code>true</code></td>
 </tr>
 <tr>
 <td>showEditFormButton</td>
@@ -2370,6 +2370,12 @@ revision is published (specified via newsRev prop).</p>
 <td><code>bool</code></td>
 <td>Whether to limit to the extent by default.</td>
 <td><code>false</code></td>
+</tr>
+<tr>
+<td>showColumnFilters</td>
+<td><code>bool</code></td>
+<td>Whether to show column filter fields.</td>
+<td><code>true</code></td>
 </tr>
 <tr>
 <td>showLimitToExtent</td>
