@@ -42,6 +42,8 @@ where
 - `!` denotes that the layer is invisible (i.e. unchecked in the layer tree). If omitted, the layer is visible.
 - `-` denotes that the layer is omitted from the querylayer (relevant in particular if `allowSelectIdentifyableLayers` is set in the [`LayerTree` configuration](../references/qwc2_plugins.md#layertree)).
 
+The `l` parameter can contain a `*` wildcard entry, in which case it restores all layers with the default configuration as defined in the theme, overriding just the configurations which are explicitly specified in the other entires. If a wildcard entry is specified, the ordering of entries in the `l` parameter is ignored.
+
 *Note*: If group name is specified instead of the layer name, QWC will automatically resolve this to all layer names contained in that group, and will apply transparency and visibility settings as specified for the group.
 
 The `urlPositionFormat` parameter in `config.json` determines whether the extent or the center and scale appears in the URL.
