@@ -87,9 +87,9 @@ Note:
 - The layer tree supports re-ordering layers via drag-and-drop if `allowReorderingLayers = true` *and either* `preventSplittingGroupsWhenReordering = true` *or* `flattenLayerTreeGroups = true`.
 - If `preserveExtentOnThemeSwitch = true`, the current extent is preserved if it is within the new theme extent and if the current theme map projection is equal to the new theme projection. If `preserveExtentOnThemeSwitch = "force"`, the current extent is preserved regardless of whether it is within the new theme extent, but the current and new theme map projections must still match.
 
-### Separate `mobile` / `desktop` global settings
+### Separate `mobile` / `phone` / `tablet` / `desktop` global settings
 
-You can specify the global settings separately for `mobile` and `desktop` by setting these in a corresponding toplevel section, i.e.:
+You can specify the global settings separately for `mobile`, `phone`, `tablet` and `desktop` by setting these in a corresponding toplevel section, i.e.:
 
 ```json
 {
