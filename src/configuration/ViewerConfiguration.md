@@ -143,6 +143,7 @@ The plugin configuration is entered as follows:
 }
 ```
 The final `phone`, `tablet` and `desktop` configurations will be computed by merging the `common` configuration with the respective specific configuration:
+
 - The final `desktop` section will inherit the configuration defined in the `common` section.
 - The final `phone` and `tablet` sections will inherit the configurations defined in the `common` section as well as the `mobile` section.
 
