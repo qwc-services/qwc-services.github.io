@@ -202,6 +202,7 @@
 <li><code>!</code> denotes that the layer is invisible (i.e. unchecked in the layer tree). If omitted, the layer is visible.</li>
 <li><code>-</code> denotes that the layer is omitted from the querylayer (relevant in particular if <code>allowSelectIdentifyableLayers</code> is set in the <a href="../../references/qwc2_plugins/#layertree"><code>LayerTree</code> configuration</a>).</li>
 </ul>
+<p>The <code>l</code> parameter can contain a <code>*</code> wildcard entry, in which case it restores all layers with the default configuration as defined in the theme, overriding just the configurations which are explicitly specified in the other entires. If a wildcard entry is specified, the ordering of entries in the <code>l</code> parameter is ignored.</p>
 <p><em>Note</em>: If group name is specified instead of the layer name, QWC will automatically resolve this to all layer names contained in that group, and will apply transparency and visibility settings as specified for the group.</p>
 <p>The <code>urlPositionFormat</code> parameter in <code>config.json</code> determines whether the extent or the center and scale appears in the URL.</p>
 <p>The <code>urlPositionCrs</code> parameter in <code>config.json</code> determines the projection to use for the extent resp. center coordinates in the URL. By default the map projection of the current theme is used. If <code>urlPositionCrs</code> is equal to the map projection, the <code>crs</code> parameter is omitted in the URL.</p>

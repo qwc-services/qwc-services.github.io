@@ -500,9 +500,11 @@ All settings are optional, with fallback to the default values as documented.</p
   &quot;desktop&quot;: [{&lt;PluginConfig&gt;}, ...]
 }
 </code></pre>
-<p>The final <code>phone</code>, <code>tablet</code> and <code>desktop</code> configurations will be computed by merging the <code>common</code> configuration with the respective specific configuration:
-- The final <code>desktop</code> section will inherit the configuration defined in the <code>common</code> section.
-- The final <code>phone</code> and <code>tablet</code> sections will inherit the configurations defined in the <code>common</code> section as well as the <code>mobile</code> section.</p>
+<p>The final <code>phone</code>, <code>tablet</code> and <code>desktop</code> configurations will be computed by merging the <code>common</code> configuration with the respective specific configuration:</p>
+<ul>
+<li>The final <code>desktop</code> section will inherit the configuration defined in the <code>common</code> section.</li>
+<li>The final <code>phone</code> and <code>tablet</code> sections will inherit the configurations defined in the <code>common</code> section as well as the <code>mobile</code> section.</li>
+</ul>
 <p>Each <code>&lt;PluginConfig&gt;</code> block is of the format</p>
 <table>
 <thead>
