@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
-    <title>Temporal layers - QWC - 2026.12.16</title>
+    <title>Temporal layers - QWC - 2026.12.17</title>
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css" />
@@ -33,7 +33,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href="../.." class="icon icon-home"> QWC - 2026.12.16
+          <a href="../.." class="icon icon-home"> QWC - 2026.12.17
         </a><div role="search">
   <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
       <input type="text" name="q" placeholder="Search docs" title="Type search term here" />
@@ -128,7 +128,7 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../..">QWC - 2026.12.16</a>
+          <a href="../..">QWC - 2026.12.17</a>
         
       </nav>
       <div class="wy-nav-content">
@@ -150,7 +150,8 @@
 <p>QWC supports WMS layers with time dimension (WMS-T) through the <a href="../../references/qwc2_plugins/#timemanager"><code>TimeManager</code></a> plugin.</p>
 <p><img alt="Time Manager" src="../../images/timemanager.jpg?style=centerme" /></p>
 <p>To view and manage temporal layers in QWC, add a new time dimension, selecting appropriate temporal fields as start- and end-attributes in the QGIS Layer Properties &rarr; QGIS Server &rarr; Dimensions.</p>
-<p>The time markers functionality in the Time Manager plugin requires the <code>qwc-ogc-service</code> to work correctly.</p>
+<p>The QWC ConfigGenerator will then collect all layer dimension values and write them into the themes configuration. If your data is fast-changing, you can set <code>dynamicallyQueryLayerDimensions: true</code> at toplevel in the <code>config.json</code>, and QWC will re-query the dimension values from the QGIS Server each time it loads a theme. You can also set this setting in the <a href="../../configuration/ThemesConfiguration/#manual-theme-configuration">per-theme config block</a>.</p>
+<p>The time markers functionality in the Time Manager plugin requires special <code>GetFeatureInfo</code> extensions implemented in the <code>qwc-ogc-service</code>.</p>
 <p><em>Note:</em></p>
 <ul>
 <li>An end-time attribute must be specified, or else the QGIS Server won't render any feature even if the passed time dimension is greater than the start-time attribute. If your data does not have an end attribute, you can for instance create a view which adds an end attribute with value i.e. <code>now()</code> or a value far in the future.</li>
