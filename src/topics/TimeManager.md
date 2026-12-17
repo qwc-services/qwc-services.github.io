@@ -6,7 +6,9 @@ QWC supports WMS layers with time dimension (WMS-T) through the [`TimeManager`](
 
 To view and manage temporal layers in QWC, add a new time dimension, selecting appropriate temporal fields as start- and end-attributes in the QGIS Layer Properties &rarr; QGIS Server &rarr; Dimensions.
 
-The time markers functionality in the Time Manager plugin requires the `qwc-ogc-service` to work correctly.
+The QWC ConfigGenerator will then collect all layer dimension values and write them into the themes configuration. If your data is fast-changing, you can set `dynamicallyQueryLayerDimensions: true` at toplevel in the `config.json`, and QWC will re-query the dimension values from the QGIS Server each time it loads a theme. You can also set this setting in the [per-theme config block](../configuration/ThemesConfiguration.md#manual-theme-configuration).
+
+The time markers functionality in the Time Manager plugin requires special `GetFeatureInfo` extensions implemented in the `qwc-ogc-service`.
 
 *Note:*
 

@@ -67,6 +67,7 @@ All settings are optional, with fallback to the default values as documented.
 |`allowAddingOtherThemes`              | Whether to allow adding another theme to a currently loaded theme. Default: `false`. |
 |`allowReorderingLayers`               | Whether to allow re-ordering layers in the layer tree. Default: `false`.      |
 |`disableImportingLocalLayers`         | Whether to hide the option to import local layers from the layer tree. Default: `false`. |
+|`dynamicallyQueryLayerDimensions`     | Whether to re-query WMS layer dimensions when loading a theme. Useful for fast-changing data. Default: `false`. |
 |`flattenLayerTreeGroups`              | Whether to display a flat layer tree, omitting the groups. Default: `false`.  |
 |`globallyDisableDetachableDialogs`    | Whether to globally disable the detachable feature of popup dialogs. Default: `false`. |
 |`globallyDisableDockableDialogs`      | Whether to globally disable the dockable feature of popup dialogs. Default: `false`. |
